@@ -1,0 +1,4 @@
+node_modules
+.wrangler
+.dev.vars
+public/vendor/html2pdf.bundle.min.js

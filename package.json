@@ -1,0 +1,19 @@
+{
+  "name": "btech-ia",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "B-TECH IA – Assistant pédagogique malien (PWA + Worker Cloudflare)",
+  "scripts": {
+    "vendor": "node scripts/vendor.mjs",
+    "dev": "npm run vendor && wrangler dev",
+    "deploy": "npm run vendor && wrangler deploy",
+    "test": "node test/worker.test.mjs"
+  },
+  "dependencies": {
+    "html2pdf.js": "0.10.1"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

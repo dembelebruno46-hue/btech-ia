@@ -1,0 +1,14 @@
+name = "btech-ia"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+
+# Interface (HTML, CSS, JavaScript) servie depuis le dossier public/
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# Réglages non secrets.
+# La clé API ne doit JAMAIS être écrite ici : elle se met dans un secret Cloudflare
+# (commande : npx wrangler secret put ANTHROPIC_API_KEY).
+[vars]
+CLAUDE_MODEL = "claude-sonnet-5-5"

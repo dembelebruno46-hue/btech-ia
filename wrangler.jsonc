@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "btech-ia",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Limite par IP : 8 générations par minute (période autorisée : 10 ou 60 secondes)
+  "ratelimits": [
+    { "name": "RATE_LIMITER", "namespace_id": "4801", "simple": { "limit": 8, "period": 60 } }
+  ],
+  "vars": {
+    "AI_PROVIDER": "anthropic",
+    "ANTHROPIC_MODEL": "claude-sonnet-5-5",
+    "MAX_OUTPUT_TOKENS": "6000"
+  },
+  "observability": { "enabled": true }
+  // Secret à créer (jamais dans ce fichier) :  npx wrangler secret put ANTHROPIC_API_KEY
+  // Option gratuite limitée : décommenter  "ai": { "binding": "AI" }  et mettre AI_PROVIDER à "workersai"
+}
