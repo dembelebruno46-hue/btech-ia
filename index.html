@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>B-TECH IA – Assistant pédagogique malien</title>
+<meta name="description" content="B-TECH IA : fiches de préparation, situations d'apprentissage et sujets d'examen APC pour les enseignants du Mali, de la 1re à la 6e année.">
+<meta name="theme-color" content="#0a7d3c">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--g:#0a7d3c;--g2:#075f2d;--y:#fcd116;--bg:#f3f7f2;--card:#fff;--tx:#14231a;--mu:#5d6b62;--ln:#dde6de;--r:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1511;--card:#17211a;--tx:#eaf2ec;--mu:#9bb0a2;--ln:#263329}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--g);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 14px;padding-top:max(12px,env(safe-area-inset-top));box-shadow:0 2px 10px #0003}
+.top h1{font-size:17px;margin:0;flex:1;line-height:1.2}
+.top h1 small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.ib{border:0;background:#ffffff26;color:#fff;border-radius:12px;width:40px;height:40px;font-size:19px;cursor:pointer}
+.ib:active{background:#ffffff44}
+.stripe{height:5px;background:linear-gradient(90deg,var(--g) 0 33%,var(--y) 33% 66%,#fff 66%)}
+main{max-width:720px;margin:0 auto;padding:14px 14px 90px}
+</style>
+<header class="top"><button class="ib" id="back" aria-label="Retour" hidden>←</button><h1>B-TECH IA<small>Assistant pédagogique malien · APC</small></h1><button class="ib" id="bdocs" aria-label="Mes documents">📁</button><button class="ib" id="bset" aria-label="Réglages">⚙️</button></header>
+<div class="stripe"></div>
+<main id="app"></main>
+
+<style>
+.hero{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;border-radius:var(--r);padding:20px 18px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:var(--y);opacity:.25}
+.hero h2{margin:0 0 4px;font-size:24px}.hero p{margin:0 0 12px;opacity:.92}
+.steps{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}
+.steps span{background:#ffffff26;border-radius:99px;padding:5px 11px}
+.sec{margin:20px 2px 10px;font-size:18px;border-left:4px solid var(--y);padding-left:10px}
+.card{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:14px;margin-bottom:12px;cursor:pointer}
+.card:active{transform:scale(.99)}
+.card .ic{flex:none;width:54px;height:54px;border-radius:16px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:26px}
+.card:nth-child(2) .ic{background:#c9a400}.card:nth-child(3) .ic{background:#0b5a8f}.card:nth-child(4) .ic{background:#7a3db8}
+.card b{display:block;font-size:17px}.card small{color:var(--mu)}
+.note{background:#fcd11626;border:1px solid #fcd11699;border-radius:14px;padding:11px 13px;font-size:14px;margin-top:14px}
+</style>
+<style>
+.form{background:var(--card);border:1px solid var(--ln);border-radius:var(--r);padding:14px}
+.fld{display:block;margin-bottom:13px}.fld>span{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.fld input,.fld select,.fld textarea{width:100%;padding:11px 12px;border-radius:12px;border:1.5px solid var(--ln);background:var(--bg);min-height:44px}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--g);border-color:var(--g)}
+.fld small{display:block;color:var(--mu);font-size:12px;margin-top:3px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 10px}
+.chip{border:1.5px solid var(--g);color:var(--g);background:transparent;border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer}
+.chip:active,.chip.on{background:var(--g);color:#fff}
+.btn{border:0;border-radius:14px;padding:13px 18px;font-weight:700;cursor:pointer;background:var(--g);color:#fff;min-height:48px}
+.btn.y{background:var(--y);color:#2b2500}.btn.o{background:transparent;color:var(--g);border:1.5px solid var(--g)}
+.btn.w{width:100%}.btn[disabled]{opacity:.55}
+.bar{position:sticky;bottom:0;display:flex;gap:10px;padding:10px 0 12px;background:linear-gradient(transparent,var(--bg) 30%)}
+.bar .btn{flex:1}
+</style>
+<style>
+.pv{overflow:hidden;border-radius:12px;border:1px solid var(--ln);background:#fff;margin-bottom:12px}
+.paper{box-sizing:border-box;padding:6px;background:#fff;color:#000;font-family:"Times New Roman",Times,"Liberation Serif",serif;transform-origin:top left;line-height:1.3}
+.paper.port{width:733px;font-size:14px}.paper.land{width:1062px;font-size:12.5px}
+.paper h2{text-align:center;font-size:1.35em;margin:0 0 6px;text-transform:uppercase}
+.paper .sub{text-align:center;margin-bottom:10px;font-style:italic}
+.paper h3{font-size:1.1em;margin:12px 0 4px;border-bottom:1.5px solid #000;padding-bottom:2px}
+.paper p{margin:3px 0;white-space:pre-wrap}.paper ul{margin:3px 0;padding-left:22px}
+.paper table{width:100%;border-collapse:collapse;table-layout:fixed;margin:4px 0}
+.paper th,.paper td{border:1px solid #000;padding:4px 6px;vertical-align:top;overflow-wrap:anywhere;white-space:pre-wrap;text-align:left}
+.paper th{background:#e9e9e9;text-align:center}
+.paper .kv{display:flex;flex-wrap:wrap;gap:2px 22px;margin:4px 0}
+.paper td.v{vertical-align:middle;text-align:center}
+.paper .vt{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;margin:auto;white-space:normal}
+.paper .fh{margin-bottom:6px;font-weight:700}.paper .fh div{display:flex;flex-wrap:wrap;gap:2px 26px;margin:2px 0}
+.paper .box{border:1px dashed #000;padding:4px 6px;margin:4px 0;font-style:italic}
+.paper .ft{text-align:center;font-weight:700;font-size:1.25em;text-decoration:underline;margin:0 0 10px}
+.paper .fh2{display:flex;justify-content:space-between;gap:20px;margin:0 5% 8px}.paper .fh2 div{margin:2px 0}.paper .fh2 .r{text-align:right}
+.paper .lab{font-weight:700;text-decoration:underline}
+.paper table.fiche th{background:none;font-weight:400;padding:3px 4px}
+.paper .fl{font-style:italic;margin:2px 0}.paper .fl u{font-weight:700}
+.paper .corp{color:#1aa7c9;font-weight:700;text-decoration:underline}
+.paper table.mt{margin:6px 0}.paper table.mt td{border-top:none;border-bottom:none}.paper table.mt tr:last-child td{border-bottom:1px solid #000}
+.paper table.mt th{background:none;font-weight:400;padding:1px 4px}
+.paper .mh{display:grid;grid-template-columns:1fr auto 1fr}.paper .mh span:nth-child(2){text-align:center}
+.paper .ret{margin:8px 0 0;font-weight:700;font-style:italic}.paper .ret .rl{color:#d00000;text-decoration:underline}
+.paper .foot{margin-top:12px;font-size:.85em;text-align:right;font-style:italic}
+.paper table.sub2{margin:6px 0}
+.ovl{position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:50;padding:20px}
+.ovl>div{background:var(--card);border-radius:20px;padding:24px;text-align:center;max-width:340px;width:100%}
+.spin{width:46px;height:46px;border:5px solid var(--ln);border-top-color:var(--g);border-radius:50%;margin:0 auto 12px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.err{background:#fde8e8;color:#7a1212;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+.li{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:11px;margin-bottom:9px}
+.li>div{flex:1;min-width:0}.li b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.li small{color:var(--mu)}
+.tag{font-size:11px;background:var(--y);color:#2b2500;border-radius:99px;padding:2px 8px;font-weight:700}
+</style>
+
+<script>
+"use strict";
+/* ============ Utilitaires ============ */
+const $=(s,r=document)=>r.querySelector(s);
+const el=(tag,props,...kids)=>{const e=document.createElement(tag);if(props)for(const k in props){const v=props[k];if(v==null||v===false)continue;if(k==="class")e.className=v;else if(k==="style")e.style.cssText=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?"":v)}for(const c of kids.flat(9)){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const S_=v=>v==null?"":Array.isArray(v)?v.map(S_).join("\n"):typeof v==="object"?Object.values(v).map(S_).join(" "):String(v);
+const A_=v=>Array.isArray(v)?v.map(S_).filter(Boolean):(v?[S_(v)]:[]);
+const clean=s=>String(s).replace(/[^\p{L}\p{N} ._-]/gu,"").replace(/\s+/g," ").trim().slice(0,90);
+const today=()=>new Date().toLocaleDateString("fr-FR");
+
+/* ============ Programme officiel du 1er cycle (DNEF, Mali) : classes, disciplines, contenus ============ */
+const CL=["1ère année","2ème année","3ème année","4ème année","5ème année","6ème année"];
+const LISTS={"ecm1": ["Formules de politesse : Bonjour Monsieur, Madame, Mademoiselle,", "Identité des élèves : Noms et Prénoms", "Identité des élèves : Age", "Comment j'entretiens la salle de classe : arrosage, balayage du sol", "Comment j'entretiens la salle de classe (murs, mobiliers)", "Identité des élèves : Noms des parents", "Je ne réponds pas seulement oui ou non ; j'ajoute Monsieur,", "Merci papa, merci maman, merci monsieur, merci madame, merci mademoiselle", "Identité des élèves : domicile", "Je prends soins de mes outils d'écoliers", "Je prends soin de mon ardoise, de mon livre, je colle les pages déchirées, je couvre mon cahier.", "Où aller aux besoins ? (cabinets)", "Je frappe à la porte avant d'entrée", "J'entre seulement quand on me le permet", "Je fais ma toilette : usage du cure-dents, de la brosse", "Je me lave", "Lavage des mains avant et après les repas", "Usage du mouchoir", "Je demande pardon quand je dérange quelqu'un", "La malpropreté", "Je préserve mes vêtements de la graisse, de la boue et de l'encre", "Quand je demande une permission ou un objet, j'ajoute : s'il vous plaît M, Mme, Mlle", "Je ne tire pas violemment sur mes vêtements ni sur ceux de mes camarades", "Je fais raccommoder mes vêtements déchirés", "Comment se chausser", "Je ne marche pas sur la natte avec mes chaussures", "J'écoute avec attention quand on me parle", "Je salue mes parents matin et soir", "Je salue le premier les grandes personnes et mes camarades", "J'obéis toujours au maitre et à mes parents", "Je prends soin de ma case : balayage", "Je prends soin de ma case : ranger ma couchette etc.…", "Je ne joue pas sur la route", "Entretien de la concession : balayage", "Je ne cours pas après les véhicules", "Je ne jette pas de poussière dans les yeux de mes camarades", "Je ne joue pas avec un objet pointu", "Je ne jette de pierre contre les véhicules", "Je ne m'accroche pas à la bicyclette d'un camarade", "Je ne monte jamais seul dans une voiture sans autorisation de mes parents."], "ecm2": ["Pour arriver à l'heure je pars tôt", "Je viens toujours à l'heure", "Je ne traine pas sur la route en allant à l'école ou en rentrant à la maison", "Avant de partir au travail, je vérifie si mon matériel est au complet", "Je ne m'absente que pour des raisons valables", "Je fais bien mon travail", "J'entretien bien mes outils de travail", "Sur la route je regarde à droite et à gauche avant de traverser", "Je marche sur le bas-côté de la route à gauche", "Comment j'entretiens la salle de classe : mur, mobiliers", "Soin aux cheveux : se raser, se peigner, tuer les poux", "Je ne mendie jamais même en cas d'infirmité", "Quand je suis en classe j'enlève ma coiffure", "Je ne jette pas n'importe où ce qui peut blesser ou ce qui peut salir", "Je ne me bas pas avec mes frères", "Je prends soin de mes petits frères", "Je ne triche pas en jouant", "Je ne traverse pas la route à un carrefour", "Je lave les ustensiles de cuisine à l'eau et au savon", "Je fais toujours bien cuire la viande", "Sur la route je marche à droite", "Je conserve bien mes aliments", "Je ne bois pas de boissons alcoolisées", "Dans un camion je ne me tiens pas debout", "Je trouve de l'eau potable au puits, à la fontaine, à la source", "Je bois de l'eau potable", "Ce qui m'appartient, ce qui ne m'appartient pas", "Je déclare ce que j'ai ramassé et rends l'objet à son propriétaire", "Je ne traverse pas le marché à bicyclette", "Je ne fais aucune marque, aucune inscription sur les véhicules, sur les murs", "Je ne maltraite pas les animaux", "L'emblème national : le drapeau", "J'entretien les oiseaux de la basse-cour : soins et nourriture", "L'hymne national du Mali", "Ne tuons pas inutilement les animaux", "La journée de l'arbre", "Révision : Circulation routière"], "ecm3": ["Exactitude et assiduité", "Travail et obéissance en classe", "Code de la route : je ne joue pas sur la route", "Bon usage et entretien des outilles d'écoliers ; la peine qu'ils ont coûté", "Comment traverser la route ?", "Prendre soins des meubles ; embellissons notre maison", "Je marche à ma droite sur la route", "Les besoins naturels : se satisfaire dans les lieux affectés à cet usage", "Ne jetons pas les ordures n'importe où", "Code de la route : je ne cours pas après les véhicules", "Le bon emploi de l'argent : ne pas gaspiller", "Ne soyons pas gourmands", "Lavage des mains avant et après les repas", "La nuit, ma bicyclette doit avoir un bon éclairage", "Soins aux vêtements : raccommodage", "La propreté des oreilles et des dents", "Aide aux infirmas, aux malades", "A bicyclette, je ne suis pas de trop près un véhicule", "Précaution à prendre par temps de froid", "Je ne passe pas trop près d'un véhicule arrêté", "L'amour de la nature : une belle plantation", "Je ne traverse pas la route à un carrefour", "En haut d'une cote, je serre à droite", "Ne tuons pas initialement les animaux", "Je ne joue pas avec une arme", "Les jeux : respecter les règles", "Pas de violence dans les jeux", "Je ne joue pas sur un pont", "L'alcool fait perdre la raison et la dignité", "Je n'abandonne pas ma bicyclette sur la route", "Obéissance aux parents : la prévenance", "Aimons nos parents : comment devons-nous leur parler", "Je ne dépose pas pierre sur la route", "La conduite envers les grands parents ; l'aide aux grands parents", "Je n'ai pas peur de l'obscurité de la case", "Je circule la nuit avec une lampe torche", "Quand il y a un trou sur la route, je le signale par une branche", "Le travail enrichi l'homme, le travail de chacun profite à tous", "Le beau métier de l'artisanat : le forgeron", "Prenons soin des objets empruntés, rendons les objets empruntés", "Le bon ouvrier est recherché", "L'hymne national", "Ne volons pas", "Le mensonge est mauvais, disons la vérité", "Le vaniteux", "Soyons modestes", "Renseigner un passant, un étranger", "L'hospitalité", "Comment s'installer dans un véhicule ?", "J'apprends mes leçons avant de jouer", "L'école est loin je ne me plain pas", "Précaution à prendre par le temps de pluies", "Révision", "Aidons nos parents aux champs", "L'état civil ; l'acte de naissance"], "his4": ["Le jour, le mois, l'année", "Mon école : création", "Mon école : développement", "Mon village ou mon quartier : fondation", "Mon village ou mon quartier : développement", "Mon village ou mon quartier : les grands événements du passé (guerre, famine, épidémie, etc.)", "Les fêtes traditionnelles du village ou du quartier", "Les chefs traditionnels", "Les grands artisans et artistes", "Autres grandes figures légendaires : grands guerriers, grands cultivateurs, grands éleveurs ou grands pêcheurs"], "geo4": ["Les quatre points cardinaux", "Le plan de la classe", "Le plan de l'école", "Le plan du village ou du quartier", "Notion de carte", "La terre : forme, mouvement de rotation de la terre", "Le jour et la nuit", "Les éléments du climat : température, vent, nuages et pluie", "Les saisons", "Les zones de climat", "Le marigot, la rivière, source : embouchure, amont, aval, rives", "Les fleuves : affluents, confluents", "La mer", "Notion de relief", "Les formes des reliefs : plaine, colline, plateau, montagne"], "so4": ["Le couteau (ou le coupe-coupe, ou le coupe-papier ou la hache ou la faucille)", "Le levier", "La lampe à pétrole", "La lampe électrique de poche", "La bicyclette", "Le sucre, le sel, le lait, la viande, l'huile (aux choix)", "Le sable", "L'argile et le banco", "Le pétrole", "Le bois et le charbon de bois", "Le savon", "La bouche-les dents (hygiène)", "Le nez (hygiène)", "La peau (hygiène)", "L'œil (hygiène des yeux)", "L'oreille (hygiène des oreilles)", "Soins des dermatoses (teigne-gale) et des plaies", "Quelques insectes nuisibles : mouche-moustique", "L'eau potable et l'hygiène alimentaire.", "Etude d'un mammifère domestique (vache, dromadaire, cheval, âne, chien…)", "Etude d'un oiseau de la basse-cour (poule, pintade, canard, dindon, pigeon…)", "Etude d'un fruit (mangue, datte, goyave, orange, papaye, pastèque, melon, banane, arachide, haricot, gombo…)", "Différentes parties d'une plante : racines, tiges, feuilles", "Le karité, le baobab, le kapokier, le tamarinier, le caïlcédrat, le jujubier, les balanites (n'zègènè), le balanzan, le rônier, le dattier ou le palmier-doum, l'acacia, (le gommier), etc."], "ecm4": ["Le travail en classe", "Devoirs envers les maîtres", "Nettoyage de la cour", "Embellissons notre école", "La bonne tenue dans la rue", "L'ordre au tour de nous", "La bonne tenue dans les magasins et au marché", "La sobriété", "L'alcoolisme : danger social", "Comment s'installer dans un véhicule", "Les vêtements bien entretenus durent longtemps", "Comment s'habiller correctement : chaussures, col, boutons", "A bicyclette, le roule doucement à ma droite", "La malpropreté amène la maladie : gale, teigne", "Les petites plaies mal soignées s'aggravent", "Le travail en équipe", "Le beau métier du cultivateur", "Les freins de ma bicyclette doivent être en bon état", "Soyons prudents au bord des cours d'eau", "J'appelle au secours quand quelqu'un se noie", "Soyons bon envers les animaux : ne les maltraitons pas", "La colère : restons calmes", "A bicyclette, on ne doit pas rouler le front", "Soyons modestes", "Dire du mal des autres : la médisance", "La calomnie", "A bicyclette, je signale quand je change de direction", "Soyons sincères", "Ne trichons pas", "Le brutal", "Je ne joue pas sur un pont", "L'entraide familiale", "Respect des valeurs sociales", "Je ne traverse pas devant une automobile", "La peur ; le sang froid", "Précaution à prendre pour éviter les feux de brousse et incendies", "Précaution à prendre en cas d'incendies ou de feux de brousse", "Il n'y a pas de sot métier", "Portons secours aux blessés", "La paresse : ses méfaits", "Faire sa tâche régulièrement : courage de tous les jours", "Tu seras un bon citoyen", "Nécessité des métiers", "Reconnaissance envers les travailleurs", "Le respect du règlement intérieur", "La solidarité", "La nécessité du travail bien fait", "L'état civil : l'acte de naissance, de mariage, de décès etc.", "L'impôt", "Soyons généreux envers ceux qui ne peuvent plus travailler", "La façon de donner vaut mieux que ce que l'on donne", "Le drapeau national - l'hymne national", "Le vol : ses diverses formes ; les sanctions", "Utilité du voyage", "La devise de notre République", "Pourquoi faut-il s'instruire ?", "Bon entretien des outils de travail", "Organisation administrative du village", "Respectons nos engagements", "Arrondissement – Cercle – Région"], "his5": ["Notion de chronologie : génération, siècle, millénaire,", "Notion de chronologie : l'ère chrétienne et l'ère musulmane", "Les grandes divisions du passé : la préhistoire et l'histoire", "Les sources de connaissance du passé.", "La vie des premiers hommes", "L'homme et le feu", "L'homme améliore sa nourriture et", "L'homme améliore son habillement et", "L'homme améliore son habitation", "L'homme améliore son éclairage", "L'homme améliore ses méthodes de cultures", "L'homme améliore ses moyens de transport", "L'homme améliore ses moyens d'information", "Mon arrondissement : sa création, les chefs qui se sont succédé", "Mon cercle : sa création, les commandants de cercle", "Ma région autrefois : les grandes figures historiques et légendaires", "Ma région : création, les gouverneurs"], "geo5": ["Mon village : situation, limites, relief", "Mon village : climat, végétation, hydrographie", "Mon village : population (effectif, composition par âge et pare sexe, langues et religions)", "Mon village : activités des habitants", "Mon village : voies et moyens de communication", "Mon village : administration", "Mon arrondissement : situation, limites, étendues", "Mon cercle : situation, limites, étendues", "Ma région : situation, limites, étendues, relief (carte)", "Ma région : climat, végétation, hydrographie (carte)", "Ma région : population (effectif, répartition, composition par âge et par sexe, par langue et par religion)", "Ma région : division administrative (carte)", "Ma région : ressources naturelles, agriculture, élevage, pêche", "Ma région : artisanat, industrie, tourisme", "Ma région : voies et moyens de communication", "Ma région : échange commerciaux"], "so5": ["Les os - le squelette (hygiène du squelette)", "Les muscles (hygiène des muscles)", "Articulations et hygiène des articulations", "Les aliments gras, sucrés, farineux - la viande et le poisson", "Hygiène des aliments", "La diarrhée et les maladies diarrhéiques", "La rougeole", "La méningite", "La coqueluche", "La poliomyélite", "Le paludisme", "Le sida", "Etude d'un insecte du milieu", "Les conditions d'une bonne germination", "La plante (nutrition)", "La fleur : de la fleur au fruit", "Etude du cycle végétatif d'une plante cultivée (en activité pratique)", "La législation forestière et les espèces végétales protégées au Mali", "Glace - eau - vapeur", "Les vases communicants", "Dilatation des liquides : le thermomètre", "La balance", "L'air : composition", "La pression atmosphérique"], "ecc5": ["Le respect du règlement intérieur", "Le village ou la fraction", "Le recensement du village ou de la fraction", "La commune", "Les actes de l'Etat civil", "L'arrondissement", "Le cercle", "L'impôt direct : son assiette", "L'impôt direct : sa perception", "Les impôts indirects", "Révision-le gouverneur : attributions", "Le président de la République : attributions", "Le chef du gouvernement : attributions", "Le Ministère de l'Administration Territoriale et de la Sécurité", "Le Ministère des Affaires Etrangères et de la Coopération", "Les finances", "Les douanes", "Les contributions diverses", "Les services de développement : l'agriculture", "Les services de développement : l'élevage", "Les services de développement : les eaux et forêts", "Les services de développement : la coopération", "La justice", "La police", "La gendarmerie", "La santé", "L'enseignement", "La direction régionale de la jeunesse, des arts, des sports et de la culture", "Les télécommunications", "L'inspection du travail", "Le conseil de révision (recrutement militaire)", "L'armée", "L'inspection des affaires administratives", "D déclaration des droits de l'homme", "La liberté de travail", "La liberté de conscience", "La liberté de presse", "Le droit d'association et de réunion", "Le droit de vote", "Comment on vote", "Obéissance aux lois", "Le devoir de payer l'impôt", "L'hymne national", "La République du Mali", "L'unité nationale", "L'esprit civique", "Le drapeau du Mali : salut", "Les mouvements de jeunesse : intérêt"], "ecmm5": ["La propreté corporelle", "La propreté des vêtements et de la classe", "La tempérance : la gourmandise", "L'alcoolisme : danger pour l'homme", "L'alcoolisme : danger pour la famille", "L'alcoolisme : danger pour la société", "La toxicomanie : ses dangers", "Travailler à s'instruire sans cesse", "La misère du paresseux", "S'élever par l'instruction", "Distractions : les bonnes et les mauvaises", "Pourquoi ment-on ? (pour ou par vanité, bavardage, intérêt", "Le mensonge est une lâcheté", "Le respect de la parole donnée, des engagements", "La modestie", "La routine (l'horreur du changement)", "La prudence ; l'imprudence", "Réfléchir avant d'agir", "Le courage", "Un héros : sauveteur-soldat-ouvrier-savant", "La famille, le foyer", "Les joies de la famille", "L'honneur du nom", "La médisance : les mauvaises langues", "La calomnie : atteinte à l'honneur d'autrui", "L'honneur (exemple)", "La politesse : ses formes extérieures", "L'enfant bien élevé et l'enfant mal élevé", "La lutte contre l'égoïsme : exemple", "Il faut travailler pour mieux vivre", "Travail intellectuel et travail manuel : valeur égale", "Les travailleurs font la richesse du pays", "Le travail bien fait", "L'économie", "La propriété : sa légitimité"], "his6": ["L'empire du Ghana (origine, apogée, déclin)", "La fondation de l'empire du Mali", "L'empire du Mali : du règne de Kankou Moussa au déclin", "La fondation de l'empire Songhoy", "L'empire Songhoy : des Askia au déclin", "Tombouctou et Djenné au XVIè siècle", "Les grandes inventions à la fin du moyen âge : le papier, l'imprimerie, la poudre à canon, la boussole, le gouvernail et la caravelle", "Les grandes découvertes maritimes et leurs conséquences", "La traite des esclaves en Afrique", "Le royaume Bamanan de Ségou", "Le royaume Massassi du Kaarta", "Le royaume peul du Macina", "Le royaume du Kénédougou", "Les explorateurs au Soudan (actuel Mali)", "La pénétration française au Soudan (actuel Mali)", "Samory", "Amadou", "Ba Bemba", "Les Touareg"], "geo6": ["Le Mali : situation, limites, étendue (carte)", "Le Mali : relief (carte)", "Le Mali : climat (carte)", "Le Mali : les paysages naturels (carte)", "Le Mali : hydrographie (carte)", "Le Mali : population (accroissement, composition par âge et par sexe)", "Le Mali : organisation administrative (carte)", "Le Mali : ressources naturelles (mines, ressources forestières)", "Le Mali : agriculture (conditions, productions)", "Le Mali : élevage et pêche", "Le Mali : artisanat, industries, tourisme", "Le Mali : voies de communication et moyens de transport (carte)", "Le Mali : les échanges commerciaux", "L'Afrique occidentale : divisions politiques (Etats et Capitales)"], "so6": ["Morphologie et organisation du corps humain - Hygiène du corps humain", "L'appareil digestif - Hygiène de la digestion", "L'appareil circulaire et la circulation", "L'appareil respiratoire et la respiration", "L'œil et la vue", "La tuberculose", "Lutte contre les microbes (asepsie, antisepsie, antibiotiques)", "Le tétanos (notion de vaccin et de sérum)", "La diphtérie", "La bilharziose", "Le lapin : caractères généraux des Rongeurs", "Le cheval : caractères généraux des Equidés", "La vache : caractères généraux des Ruminants", "Le pigeon : caractères généraux des Oiseaux", "Le margouillat : caractères généraux des Reptiles", "La grenouille : caractères généraux des Amphibiens", "La carpe : caractères généraux des Poissons", "Classification des vertébrés.", "Assolement et rotation des cultures", "Conservation et amendement des sols", "Les engrais : engrais organiques, engrais chimiques.", "Les trois états de la matière et leurs transformations réciproques", "La balance et les pesées (pesés simple - double pesée)", "Evaporation et condensation", "Notion de combustion : combustion vive - combustion lente"], "ecc6": ["La République du Mali : constitution", "Le président de la République : attributions", "L'Assemblée Nationale : élection", "L'Assemblée Nationale : attributions", "Le chef du gouvernement : attributions", "Le gouvernement : composition, attributions", "Le conseil des Ministres", "L'organisation d'un ministère : étude succincte", "L'armée du Mali : organisation", "La déclaration des droits de l'homme", "La patrie : l'unité nationale", "Le drapeau national : devise, hymne national", "L'esprit civique", "Le patriotisme et le chauvinisme", "L'obéissance aux lois", "Le devoir de payer l'impôt", "La solidarité entre les Etats Africains", "La solidarité entre les peuples du monde", "La communauté internationale", "Le code de la route (2 leçons)", "La démocratie : définition st fonctionnement", "Les droits de l'enfant : instruction, éducation, nourriture, logement, santé", "La coopérative scolaire."], "ecmm6": ["La propreté : condition de santé et signe de respect", "Les parasites sociaux (parasites, oisifs, voleurs)", "La sincérité : preuve de courage", "Toutes les vérités ne sont pas bonnes à dire", "La suffisance et la vanité", "La légitimité", "L'insolence", "L'ingéniosité", "L'esprit d'initiative", "La maîtrise de soi - le sang froid", "L'esprit de sacrifice - dévouement envers les autres", "Les joies de la famille", "La mère : son rôle au foyer", "Le père : son rôle", "Conduite des enfants envers les parents", "Le respect des grands parents", "Les frères et sœurs : devoirs des uns envers les autres (solidarité)", "L'entraide familiale", "Le respect de la vie d'autrui", "Cruauté envers ses semblables et envers les animaux", "Egalité des hommes", "L'injustice", "Le respect de la propriété", "Savoir reconnaitre ses fautes, ses erreurs", "Ne faites pas à autrui…", "La justice est la même pour tous ; égalité devant la loi", "Faire son bonheur en faisant celui des autres", "Pitié – charité (exemples de bonnes conduites)", "Solidarité des travailleurs", "La conscience professionnelle", "La fête du travail", "L'avarice ; la prodigalité", "L'économie ; l'épargne", "L'esprit coopératif"]};
+const DL={
+lang:"Langage (expression orale)",lec:"Français · Lecture",ecr:"Français · Écriture",ort:"Français · Orthographe",voc:"Français · Vocabulaire",
+gra:"Français · Grammaire",con:"Français · Conjugaison",dic:"Français · Dictée",eo:"Français · Élocution / Expression orale",exe:"Français · Expression écrite / Rédaction",rec:"Français · Récitation",
+num:"Mathématiques · Numération",ope:"Mathématiques · Opérations",gm:"Mathématiques · Géométrie",mes:"Mathématiques · Mesure",pb:"Mathématiques · Problèmes pratiques / Proportionnalité",cm:"Mathématiques · Calcul mental / rapide",
+sens:"Exercices sensoriels",so:"Sciences d'observation",ecm:"Éducation civique et morale (ECM)",ecc:"Éducation civique",ecmm:"Éducation morale",
+his:"Histoire",geo:"Géographie",ecf:"Économie familiale",tech:"Technologie",dess:"Dessin",mus:"Chant / Musique",eps:"Éducation physique et sportive (EPS)",ln:"Langue nationale (bambara, etc.)",
+fr_all:"Français · épreuve complète",ma_all:"Mathématiques · épreuve complète",so_all:"Sciences · Histoire · Géographie · ECM (épreuve)",autre:"Autre discipline (à saisir dans le thème)"
+};
+const AV={
+1:["lang","lec","ecr","ort","num","ope","gm","mes","cm","sens","ecm","rec","mus","dess","eps","tech","ln","autre"],
+2:["lang","lec","ecr","ort","num","ope","pb","gm","mes","cm","sens","ecm","rec","mus","dess","eps","tech","ln","autre"],
+3:["lec","voc","gra","con","ort","dic","eo","exe","ecr","rec","num","ope","pb","gm","mes","cm","ecm","ecf","tech","mus","dess","eps","ln","autre"],
+4:["lec","voc","gra","con","ort","dic","eo","exe","ecr","rec","num","ope","pb","gm","mes","cm","so","his","geo","ecm","ecf","tech","mus","dess","eps","ln","autre"],
+5:["lec","voc","gra","con","ort","dic","eo","exe","ecr","rec","num","ope","pb","gm","mes","cm","so","his","geo","ecc","ecmm","ecf","tech","mus","dess","eps","ln","autre"],
+6:["lec","voc","gra","con","ort","dic","eo","exe","ecr","rec","num","ope","pb","gm","mes","cm","so","his","geo","ecc","ecmm","ecf","tech","mus","dess","eps","ln","autre"]
+};
+const MAT_DOM={num:"Numération",ope:"Opérations",gm:"Géométrie",mes:"Mesure",pb:"Problèmes",cm:"Calcul mental"};
+const P=s=>s.split("|");
+
+/* Langage 1re et 2e année : [dossier, objectifs communicatifs, contenus linguistiques] */
+const LANG={
+1:[["À l'école","Saluer quelqu'un ; se séparer ; demander ou donner l'identité ; demander où va quelqu'un","formules de salutation ; où ? est-ce que ? qui est-ce ? ; c'est… ; aller à…"],
+["La rentrée","Accepter ou refuser ; exprimer l'appartenance ; se situer dans l'espace ; interroger sur le nom","prépositions de lieu ; grand/petit ; possessifs ; il s'appelle comment ?"],
+["En classe","Donner un ordre ; demander ce que fait quelqu'un ; demander d'où vient quelqu'un","d'où viens-tu ? je viens de… ; qu'est-ce que tu fais ? ; je m'appelle"],
+["En récréation","Demander des nouvelles ; faire une proposition ; dire comment on fait quelque chose","verbes d'action et noms de jeux ; ne…pas ; facile/difficile ; aimer, préférer ; il y a"],
+["Je me lave, je m'habille","Demander ce que fait quelqu'un ; demander quelque chose ; demander comment s'habiller ; demander où se trouve quelque chose","lexique de la toilette, des vêtements, des couleurs ; verbes pronominaux ; sale/propre ; sur/sous/dans"],
+["Je dessine","Dire ses intentions ; demander le pourquoi ; exprimer l'ordre de succession ; exprimer l'oubli","je veux/je peux ; pourquoi ? parce que ; lexique du dessin et de la tête ; d'abord/après"],
+["Je suis malade","Interroger sur la santé ; dire qu'on a mal ; conseiller ; refuser le conseil","être malade/guéri ; avoir mal à… ; verbe être ; il faut te soigner"],
+["Photos de famille","Demander l'âge, l'adresse, la profession ; donner des informations sur sa famille ; inviter ; prendre congé","lexique de la famille ; hier/aujourd'hui/demain ; quel âge as-tu ? ; j'habite près de/loin de"],
+["À table","Proposer ou demander de la nourriture ; répondre ; dire qu'on en veut encore ou assez","lexique de la table ; avoir faim, avoir soif ; un morceau de, un peu de ; ça me suffit"],
+["La maison","Inviter, accueillir ; refuser une invitation ; se justifier ; qualifier","lexique de la maison ; entrer, sortir, rester, rentrer ; nouveau/beau ; il faut que…"],
+["Le village","Demander ses impressions ; exprimer ancien/nouveau ; exprimer sa satisfaction","lexique du village ; comment tu trouves… ? ; vieux/nouveau ; je suis content de…"],
+["La ville","Demander ou donner un itinéraire ; estimer un temps de parcours","lexique de la ville ; suivre, continuer, tourner ; loin de/près de/en face de ; d'abord, puis, ensuite, enfin"],
+["Au marché","Quantifier ; s'informer sur les prix ; dire ce que l'on cherche","lexique du marché ; acheter/vendre/marchander ; cher/bon marché ; c'est combien ?"],
+["À la boutique","Décrire un objet ; dire ses préférences ; faire une addition ; rendre la monnaie","articles scolaires ; payer, devoir ; quel/lequel ; celle-ci/celle-là"],
+["À la pêche","Exprimer une action sur le point de commencer ; dire ce que l'on va faire ; énumérer","moments de la journée ; lexique de la pêche et de la cuisine ; aller + infinitif"],
+["La tornade","Demander la permission ; interdire ; demander la cause ; exprimer un besoin","lexique de la météo ; ne…plus ; impératif ; futur proche ; instruments de musique"],
+["La fête","Accepter ; refuser ; prêter ; exprimer l'appartenance","tout, trop ; pronoms possessifs ; tout à l'heure ; jouer de…"],
+["Au feu !","Appeler ; interpeller ; s'informer","interjections ; ne…rien, ne…personne ; quelque chose/quelqu'un"],
+["À la poste","Demander un renseignement ; dire de faire ; donner un conseil","lexique de la poste ; phrase interro-négative ; pour…il faut… ; si…"],
+["Les animaux domestiques","Rapporter une question ; caractériser un animal ; demander la permission","animaux de la ferme ; venir de + infinitif ; je demande si…"],
+["Les animaux sauvages","Interroger sur ce que l'on fait ; exprimer ses sentiments ; exprimer la quantité","animaux sauvages ; passé composé ; de plus en plus, de moins en moins"],
+["L'accident","Relater un événement ; exprimer une opinion ; demander des précisions","lexique de l'accident ; je crois que…, j'espère que… ; où ? quand ? comment ?"],
+["Un cadeau","Se renseigner sur un objet et son usage ; présenter des excuses ; faire des recommandations","ça sert à quoi ? ; à l'envers/à l'endroit ; faire exprès de…"],
+["Les vacances","Formuler un projet ; promettre ; exprimer ce que l'on fera","lexique des activités de vacances ; le futur ; l'hypothèse"],
+["Un conte","Raconter une suite d'événements ; commencer et terminer un récit","verbes pronominaux ; comparatif plus que… ; superlatif le plus"]],
+2:[["La rentrée","Demander si ça va ; dire qu'on préfère ; donner une justification ; exprimer le but","vacances/rentrée ; aimer mieux, préférer ; être à l'heure/en retard ; nouveau/vieux/beau/laid"],
+["L'école","Présenter quelqu'un ; donner une consigne ; exprimer ses goûts et sa satisfaction","lexique de l'école ; verbes pronominaux ; lui/elle, nous/moi, vous/toi ; bon/mauvais/content"],
+["La classe","Donner des ordres ; dire ce que l'on va faire ; faire une constatation","lexique de la classe ; futur proche/futur ; impératif ; ne…plus, rien ; en ; sans"],
+["La toilette","Donner un ordre en le justifiant ; donner un conseil ; demander une permission","lexique du réveil et de la toilette ; froide/fraîche/chaude ; impératif des verbes pronominaux ; tout de suite/tout à l'heure"],
+["La maladie","Interroger sur la santé ; exprimer son inquiétude ; rassurer ; exprimer sa reconnaissance","petites maladies ; j'ai mal à… ; remèdes ; un peu de…"],
+["S'habiller","Exprimer la cause ; donner un ordre ; faire une réprimande ; exprimer la condition","lexique des vêtements ; imparfait ; conditionnel ; possessifs ; être prêt"],
+["La lessive","Faire un reproche ; exprimer l'ordre de succession ; exprimer un désir","lexique de la lessive ; l'accompli ; la condition"],
+["La cuisine","Donner un ordre ; demander la permission ; exprimer deux actions successives","lexique de la cuisine ; pronom en ; ne…plus ; d'abord…après"],
+["La lettre","Dire ce que l'on fait et doit faire après ; inviter ; porter un jugement","lexique de la lettre ; avoir le temps/être pressé ; interrogation par inversion ; verbe venir"],
+["La maison","Inviter ; accepter ; décrire un lieu ; porter un jugement","lexique de la maison ; localisation ; mieux/aussi ; comme !/quel(le)… ; ne…jamais"],
+["Les artisans","Caractériser une personne ou un objet ; exprimer l'erreur ; s'excuser ; désigner","lexique des métiers ; pronom relatif qui ; démonstratifs ; celui qui…"],
+["Le voyage à la ville","Dire de faire ; demander un renseignement ; exprimer un regret et son admiration","trop/pas assez ; tout/tous ; heureusement/malheureusement ; comme c'est…"],
+["Que choisir ?","Exprimer un désir ; justifier une demande ; apprécier ; demander poliment","choisir un cadeau ; réfléchir, être déçu ; beaucoup trop cher ; mais"],
+["Au marché","Attirer l'attention ; vendre à la criée ; inciter à acheter ; apprécier","lexique du marché ; plus tard/tout à l'heure ; combien ? ; plus/moins + adjectif"],
+["Chez le garagiste","Demander quelque chose ; accepter ; donner une explication ; recommander","lexique du garage ; c'est la faute à… ; quelqu'un/personne ; imparfait/passé composé ; impératif négatif"],
+["À qui est… ?","Exprimer la possession ; demander ; raconter ; nuancer le récit","pronoms possessifs ; démonstratifs ; comparatifs ; passé composé ; être en train de"],
+["Au parc national","Exprimer la possibilité ; décrire une action en train de se faire ; exprimer le danger et l'interdiction","futur simple ; verbe prendre ; près de/loin de ; quel dommage"],
+["La canicule","Apprécier une situation ; acquiescer ; exprimer la condition ; dire son impatience","lexique du temps ; il fait chaud/beau ; depuis ; puisque"],
+["Une imprudence","Demander le pourquoi ; donner la raison ; accuser ; se justifier ; interdire","mettre le feu, allumer ; être défendu, interdire ; sans le faire exprès"],
+["En voyage","Faire un constat ; donner un ordre ; rassurer ; faire une recommandation","la gare, le train ; pourquoi/parce que ; pourvu que + subjonctif ; tellement de…"],
+["La fête","Donner un emploi du temps ; énumérer ; conclure ; faire une approximation","d'abord, ensuite, enfin ; futur simple/passé composé ; environ"],
+["Un conte","Présenter une requête ; refuser ; se fâcher ; argumenter ; protester","prêter/rendre ; accepter/refuser ; jouer un tour ; ne…plus rien"],
+["Football","Donner son opinion ; faire un pronostic ; exprimer accord/désaccord","futur proche/futur simple ; le passé dans le récit ; superlatif ; gagner/perdre/battre"],
+["La radio","Informer ; faire le récit d'un événement ; faire un bilan ; donner des prévisions","informations à la radio ; lexique du temps ; accidents de la route ; futur"],
+["Les vacances","Faire des projets ; exprimer un souhait ; apprécier une situation","futur proche/futur ; si seulement + imparfait"]]
+};
+
+/* Français 3e à 6e : [centre d'intérêt, grammaire, conjugaison, orthographe, expression orale, expression écrite, vocabulaire] */
+const FR={
+3:[["L'école","La phrase ; La phrase déclarative","Notion de temps ; Le verbe","La phrase : la majuscule, le point ; La phrase, le mot","Se présenter ; Raconter","Se présenter ; Raconter",""],
+["Le marché","La phrase affirmative ; La phrase négative","Le verbe avoir au présent (singulier)","La négation","Dire le contraire","Dire le contraire",""],
+["La maladie","La phrase interrogative","Le verbe avoir au présent (pluriel)","Le dictionnaire (classer des mots)","Connaître l'identité de quelqu'un","Connaître l'identité de quelqu'un",""],
+["Les jeux","La phrase exclamative","Le verbe être au présent","L'exclamation","Dire ce que l'on fait","Dire ce que l'on fait",""],
+["Les repas","La phrase et ses groupes : groupe nominal sujet, groupe verbal","L'infinitif","son / sont","Accueillir quelqu'un","Accueillir quelqu'un",""],
+["Les contes","Le verbe chef de groupe ; Le groupe verbal","Conjugaison du verbe","on / ont","Exprimer sa pensée","Exprimer sa pensée",""],
+["Les travaux champêtres","Le sujet du verbe","Chanter et parler au présent","à / a","Demander une permission","Demander une permission",""],
+["La famille","Relation sujet/verbe","Finir au présent","Accord du verbe","Exprimer un refus","Exprimer un refus",""],
+["Les fêtes","L'expansion de la phrase","Aller et manger au présent","est / et","Donner un ordre","Donner un ordre",""],
+["Les artisans","Le nom et son déterminant","Venir au présent","Le son [o] : o, au, eau","Exprimer l'interdiction","Exprimer l'interdiction",""],
+["Le travail","Nom propre, nom commun","Faire au présent","La lettre x : /gz/ /ks/ /z/","Emploi de en / y","Emploi de en / y",""],
+["Fruits et légumes","Le genre (masculin, féminin)","Avoir au futur","Les noms en -eur","Remercier quelqu'un","Remercier quelqu'un",""],
+["L'eau et le vent","Le nombre (singulier, pluriel)","Chanter et manger au futur","Pluriel des noms en -al","Exprimer son accord, son désaccord","Exprimer son accord, son désaccord",""],
+["Le village","Les adjectifs possessifs","Finir au futur","ou / où","Exprimer la fréquence","Exprimer la fréquence",""],
+["Le commerce","Les adjectifs démonstratifs","Aller au futur","ce / se","Exprimer la fréquence","Exprimer la fréquence",""],
+["Les animaux domestiques","L'adjectif qualificatif","Venir au futur","ces / ses","Exprimer la simultanéité","Exprimer la simultanéité",""],
+["Les animaux sauvages","Accord de l'adjectif qualificatif","Le futur proche","m devant m, b, p","Exprimer la succession des faits","Exprimer la succession des faits",""],
+["La chasse","Accord de l'adjectif qualificatif","Avoir au passé composé","Mots en -ette, -elle, -esse, -erre, -enne","Exprimer la quantité","Exprimer la quantité",""],
+["La pêche","Place de l'adjectif qualificatif","Être au passé composé","Les graphies des sons /é/ et /è/","Exprimer la qualité","Exprimer la qualité",""],
+["La saison des pluies","Le pronom personnel","Chanter au passé composé","Accord des noms","Établir la comparaison","Établir la comparaison",""],
+["Le sport","Le pronom personnel","Finir au passé composé","Infinitif ou participe passé","Exprimer son appréciation","Exprimer son appréciation",""],
+["Le voyage","Le complément du verbe","Aller au passé composé","c'est…qui / ce sont…qui","Exprimer ses goûts","Exprimer ses goûts",""],
+["La correspondance","Le complément du verbe","Venir au passé composé","Comment trouver la dernière lettre d'un mot","Éviter la répétition","Éviter la répétition",""]],
+4:[["La rentrée","Le texte ; La phrase ; La phrase déclarative : affirmative, négative","Notion de temps ; L'infinitif","ce / se ; on / ont ; son / sont","Questionner ; Exprimer l'exclamation","Questionner ; Exprimer l'exclamation",""],
+["Les artisans","La phrase interrogative ; La phrase exclamative","Avoir et être au présent de l'indicatif","a / à ; et / est","Exprimer l'étonnement","Exprimer l'étonnement",""],
+["La maladie","La phrase simple et ses groupes","Chanter et finir au présent","Pluriel des noms en -al","Exprimer son désaccord","Exprimer son désaccord",""],
+["Le voyage","Relation sujet/verbe","Venir, aller et faire au présent","où / ou","Exprimer l'interdiction ; Donner un ordre","Exprimer l'interdiction ; Donner un ordre",""],
+["Les repas","Relation sujet/verbe","Être et avoir au présent","Les accents sur le e","Exprimer la quantité","Exprimer la quantité",""],
+["La patience","Le nom","Chanter et finir au futur","Pluriel des noms terminés par -s, -x, -z","Exprimer la comparaison, la similitude, la différence","Exprimer la comparaison, la similitude, la différence",""],
+["Les travaux champêtres","Le nom commun ; Le nom propre","Venir, faire, aller au futur","Noms masculins en -ail, -eil, -euil","Exprimer la comparaison : le superlatif","Exprimer la comparaison : le superlatif",""],
+["L'habitation","Le nom : genre et nombre","Avoir au passé composé","Les guillemets, les tirets","Exprimer le refus","Exprimer le refus",""],
+["L'enquête","Les adjectifs possessifs","Être au passé composé","Genre et nombre des adjectifs possessifs","Le dialogue","Le dialogue",""],
+["La fête","L'article","Formation du passé composé ; Le participe passé","Genre et nombre des adjectifs possessifs","Style direct, style indirect","Style direct, style indirect",""],
+["Le travail de la terre","Les adjectifs démonstratifs ; L'adjectif qualificatif","L'impératif : rôle et formation ; Être, avoir, faire, venir, aller à l'impératif","Noms terminés par -et, -aie ; Genre et nombre de l'adjectif qualificatif","Expression du but ; Expression de la cause","Expression du but ; Expression de la cause",""],
+["La saison sèche","Accord de l'adjectif qualificatif","L'imparfait : un temps du passé","Féminin des adjectifs","Expression de la conséquence","Expression de la conséquence",""],
+["La végétation","Le complément du nom","L'imparfait des verbes du 1er groupe","Consonnes muettes","Donner un conseil","Donner un conseil",""],
+["Le commerce","Les pronoms personnels sujets ; Les constituants du groupe verbal et son complément","L'imparfait des verbes du 2ème groupe ; Être, avoir, aller à l'imparfait","Les verbes en -cer ; Le son (g), le son (k)","Présenter des excuses ; Remercier","Présenter des excuses ; Remercier",""],
+["Les animaux sauvages","Le complément du verbe : un groupe nominal ; Les pronoms personnels compléments","Faire, venir à l'imparfait ; Voir au présent et au futur","Le son (f) ; c'est / s'est ; c'était / s'était","Donner son avis ; Se plaindre","Donner son avis ; Se plaindre",""],
+["Le cinéma","Le complément d'objet direct (COD)","Voir au passé composé et au futur","leurs / leur","Protester","Protester",""],
+["La chasse","Le complément d'objet indirect (COI)","Pouvoir, vouloir au présent et au futur","tout, tous, toute, toutes","Exprimer la succession","Exprimer la succession",""],
+["La pêche","Le complément de circonstance","Pouvoir, vouloir à l'imparfait et au passé composé","Les verbes en -yer","Exprimer la succession","Exprimer la succession",""],
+["La poste","Le complément de circonstance","Savoir au présent, au futur, à l'imparfait et au passé composé","mais / mes","Opposer deux idées, deux actions","Opposer deux idées, deux actions",""],
+["La lettre","Le complément circonstanciel de lieu","Dire et écrire au présent et au futur","Le son (z)","Exprimer un souhait","Exprimer un souhait",""],
+["Le voyage","Le complément circonstanciel de temps","Dire et écrire à l'imparfait et au passé composé","Pluriel des noms en -eau, -au, -ou, -eu","Dire comment faire","Dire comment faire",""]],
+5:[["La santé","La phrase déclarative ; La phrase interrogative","Passé, présent, futur","Les accents sur le e","","La vaccination : pourquoi ? comment ?","La vaccination"],
+["Le métier d'infirmier","La phrase exclamative ; La phrase impérative","Le présent des verbes du 1er groupe, cas particuliers","quel(s), quelle(s) / qu'elle(s)","","La vaccination","La vaccination"],
+["La famille","La forme affirmative ; La forme négative","Le présent des verbes du 2ème groupe","on / on n'","","La cuisine","La cuisine"],
+["Le voyage par train","La phrase simple ; La phrase minimale","Le présent des verbes du 3ème groupe","Les adverbes terminés par -ment","","Le commerce","Le commerce"],
+["Le village","L'enrichissement de la phrase minimale","Les valeurs du présent de l'indicatif","Les homonymes","","Savoir se nourrir","Savoir se nourrir"],
+["L'accident","Le groupe nominal sujet","L'imparfait de l'indicatif","Plusieurs sujets pour un seul verbe","","Comment éviter les accidents","Comment éviter les accidents"],
+["Le voyage par avion","L'expansion du groupe nominal","Les cas particuliers de l'imparfait","Le sujet inversé","","L'industrie","L'industrie"],
+["Le bonheur","Le groupe verbal : le complément d'objet direct","Le passé composé de l'indicatif","Participe passé en -é ou infinitif en -er","","L'agriculture","L'agriculture"],
+["La demeure","Le groupe verbal : le complément d'objet indirect","Le passé simple","à / a","","L'élevage","L'élevage"],
+["L'hygiène","La forme active ; La forme passive","Le passé simple et l'imparfait","où / ou ; là / la","","Prendre soin de son corps","Prendre soin de son corps"],
+["Le paludisme","Le groupe nominal et le déterminant","Le futur simple","Le masculin et le féminin des noms","","Hygiène : tenir une concession propre","Hygiène : tenir une concession propre"],
+["La prévention de la maladie","Le groupe nominal et les autres déterminants du nom","Le plus-que-parfait","Le singulier et le pluriel des noms","","La radio, la télévision","La radio, la télévision"],
+["L'eau","Place de l'adjectif qualificatif","Le futur antérieur ; Le passé antérieur","Masculin et féminin de l'adjectif qualificatif","","Connaître son corps : l'appareil digestif","Connaître son corps : l'appareil digestif"],
+["Hygiène de l'eau","Place de l'adjectif qualificatif","La concordance des temps","Le singulier et le pluriel des adjectifs qualificatifs","","La pêche","La pêche"],
+["La mère","Le complément non indispensable","Formation du conditionnel présent","Le sujet « qui »","","Le conte","Le conte"],
+["La sagesse","Le complément non indispensable","Emploi du conditionnel présent","Futur ou conditionnel","","Le cinéma","Le cinéma"],
+["L'amitié","Le complément indispensable","Le subjonctif présent (formation)","ce / se ; c' / s'","","La francophonie","La francophonie"],
+["La déception","L'expression de la circonstance","Emploi du subjonctif présent","soi / sois / soit / soient","","La chasse","La chasse"],
+["La joie","L'expression de la circonstance","Emploi de l'impératif","Formation de l'impératif","","Le théâtre","Le théâtre"]],
+6:[["Scène de la vie quotidienne","Phrase simple, phrase complexe ; Les différents types de phrase","Le groupe du verbe","Infinitif en -er, participe passé en -é ; est / et","La vie quotidienne","La succession des actions dans un récit","Les familles de mots"],
+["Le monde du travail","La construction passive ; La construction impersonnelle","Conjugaison avec être ; Les verbes au passif","Accord du participe passé avec être ; où / ou","Les travaux des champs ; Autour des métiers","Le dialogue",""],
+["Préserver sa santé","Le verbe : temps simples, temps composés ; Le verbe : construction particulière","Les verbes en -ier, -iller, -yer","Participe passé du verbe conjugué (i, is, it) ; c'est / s'est","Autour de la maladie","Faire un compte rendu ou un rapport","Les différents sens d'un mot"],
+["Voyager","Le groupe verbal : composition ; Le sujet : nature","Le passé simple","se / ce ; Accord de tout (déterminant)","Voyage en bateau ; Les voyages terrestres","Faire un compte rendu ou un rapport",""],
+["Fêtes et traditions","Le sujet inversé ; Comment trouver le sujet","Passé simple et imparfait","Accord de tout (adverbe) ; Accord du sujet (cas particulier)","Autour du mot : foule","Présenter des arguments","Les préfixes"],
+["Préserver notre environnement","L'attribut du sujet ; Les circonstancielles de temps","Le plus-que-parfait","on / on n' ; Accord des adjectifs de couleur","Autour du mot : bruit ; Autour du mot : feu","La lettre",""],
+["Se distraire","Le complément d'objet direct","Le futur antérieur","Accord du participe passé employé avec avoir ; a / à","Les distractions","Le portrait","Les préfixes"],
+["La pêche et la chasse","Le complément d'objet indirect","Les verbes en -cer, -ger ; Le subjonctif dans les subordonnées COD","on / ont ; Les noms féminins terminés par -té ou -tié","La chasse ; La pêche","Le portrait",""],
+["Aller plus loin","Le genre des noms ; Le nombre des noms","Les verbes du 1er groupe au subjonctif présent ; Avoir et être au subjonctif présent","Les mots commençant par acc ; Les adjectifs numéraux","Le sport","La description des lieux","Les suffixes diminutifs"],
+["Vivre ensemble","Les déterminants indéfinis et numéraux ; L'adjectif qualificatif : genre et nombre","Les verbes du 2ème groupe au subjonctif présent ; Les verbes irréguliers au subjonctif présent","son / sont ; ses / ces","Les cérémonies familiales ; La famille","La description des actions : choix des verbes et des temps",""],
+["Du village à la ville","Les adjectifs qualificatifs épithètes ; Le complément du nom","Les temps simples de l'indicatif (révision) ; L'impératif présent","Les verbes commençant par ap ou app ; Le pluriel des noms composés","Vivre mieux ; La ville","La description des actions : la syntaxe",""],
+["Émotions et sentiments","La subordonnée relative ; Les pronoms personnels","L'impératif des verbes irréguliers ; Les verbes en -guer, -quer","Accord verbe/sujet ; c'est…qui, ce sont…qui ; la, là, l'a","Les sentiments","Le dialogue ; La ponctuation","Les différents sens d'un mot"],
+["Ailleurs","Les pronoms indéfinis ; Les compléments circonstanciels de manière","Le conditionnel présent","quelle / qu'elle ; Les mots invariables","Les sons et les bruits","Le style direct ; Le style indirect","Les niveaux de langue"],
+["Le monde change","Les propositions subordonnées circonstancielles","Le conditionnel passé ; Le présent du conditionnel des verbes irréguliers","leur (adjectif), leur (pronom) ; Le participe présent invariable","La banque ; La production","Le style direct ; Le style indirect",""]]
+};
+
+/* Mathématiques par classe */
+const MATH={
+1:{num:P("Tris et classements libres|Tris selon la nature du matériel|Tris selon la forme, la taille, la couleur|Tris selon deux propriétés|Classement|Correspondance terme à terme|Rythme simple|Rangement|Nombres de 1 à 5|Ordonner les nombres de 1 à 5|Décomposition des nombres de 1 à 5|Nombres de 6 à 9 ; 0 à 10|Principe de numération en base dix|Nombres de 11 à 20|Décomposition d'un nombre"),
+ope:P("Addition de deux nombres dont la somme ne dépasse pas 10|Addition de deux nombres dont la somme ne dépasse pas 20|Situations relatives à l'addition"),
+gm:P("Lignes ouvertes, lignes fermées|Devant, derrière|Gauche, droite|Dedans, dehors ; intérieur, extérieur|Sur, sous ; au-dessus de, au-dessous de|Haut, bas|À gauche de, à droite de|Loin de, près de|Avant, après|Entre|Frises et pavages|Tracés de traits|Tracé d'un segment"),
+mes:P("La longueur|La masse"),cm:P("Table d'addition|Comptage de 2 en 2, de 3 en 3, de 10 en 10|Propriétés de l'addition (utilisées, non énoncées)")},
+2:{num:P("Addition sur la numération orale|Les nombres jusqu'à 20|Les nombres jusqu'à 69|Les nombres jusqu'à 100"),
+ope:P("Addition de deux nombres (somme inférieure ou égale à 100)|Technique de l'addition|La soustraction|Technique de la soustraction"),
+pb:P("Dénombrement|Décomposition additive d'un nombre|Situations relatives à l'addition|Situations relatives à la soustraction"),
+gm:P("Gauche, droite ; devant, derrière|Intérieur, extérieur ; sur, sous|Haut, bas ; entre|Tracé de traits, de segments|Frises et pavages|Tableau à double entrée|Symétrie par rapport à une droite|Les solides"),
+mes:P("La longueur|La masse|La monnaie|La capacité"),cm:P("Table d'addition|Comptage de 2 en 2, de 3 en 3, de 10 en 10|Propriétés de l'addition")},
+3:{num:P("Les nombres de 0 à 99|Le nombre 100 ; les nombres de 0 à 100|Les nombres de 0 à 999|Le nombre 1000 ; les nombres de 0 à 1000 ; les milliers"),
+ope:P("L'addition : sens|L'addition : technique|Addition de deux nombres|Addition de trois nombres|Additions incomplètes|La soustraction : sens|La soustraction : technique|La multiplication|Décompositions multiplicatives d'un nombre|Tables de multiplication|Multiplication de trois nombres|Multiplication d'une somme par un nombre|Multiplication par 10, par 100, par 20, 30, 40…|Technique de la multiplication sans retenue|Technique de la multiplication avec retenue|Approche de la division"),
+pb:P("Problèmes de dénombrement|Problèmes pratiques"),
+gm:P("Tracé et construction du carré et du rectangle|Tracé du triangle ; notion d'angle|Axe de symétrie du carré et du rectangle|Construction par pliage, à la règle et à l'équerre|Tracé de droites parallèles|Le pavé droit|Le cube|Droites obliques, verticales, horizontales|Squelette du cube et du pavé droit|Symétrie par rapport à une droite|Glissement de figures sur quadrillage|Agrandissement et réduction de figures|Droites parallèles et perpendiculaires"),
+mes:P("Longueur : unités arbitraires et conventionnelles, conversions|Notion de périmètre|La monnaie|La masse|La capacité|La durée"),
+cm:P("Table d'addition : dizaines, centaines, milliers|Tables de multiplication de 2 à 9|Multiplier par 2, 5, 8, 9, 7|Suites arithmétiques ou géométriques|Double et moitié|Multiplier par 10, par 100|Compléter à 10, à 100|Encadrer un résultat")},
+4:{num:P("Les nombres de 0 à 100|Les nombres de 0 à 1000|Les milliers|Ordre de grandeur|Les nombres de 0 à 9 999|Le nombre 10 000|Les nombres de 0 à 99 999|Le nombre 100 000|Les nombres de 0 à 999 999|Le million"),
+ope:P("Addition de deux ou trois nombres : technique|Soustraction : sens|Soustraction : technique|Multiplication : sens, propriétés|Table de multiplication (table de Pythagore)|Technique de la multiplication avec ou sans retenue|Approche de la division : multiples, encadrement|Technique de la division par un nombre d'un chiffre"),
+pb:P("Approche de la proportionnalité|Problèmes pratiques"),
+gm:P("Droites perpendiculaires et parallèles|Le carré et le rectangle : côtés, angles, sommets, axes de symétrie|Construction du carré et du rectangle (règle, équerre)|Le pavé droit : propriétés|Le pavé droit : développement|Le cube : caractéristiques|Angle droit, aigu, obtus|Le triangle : côtés, sommets, angles|Axe de symétrie sur quadrillage|Glissement de figures sur quadrillage|Agrandissement et réduction de figures|Le cylindre : base, hauteur"),
+mes:P("Mesure de longueur|Périmètre du carré et du rectangle|Masse : comparaison, unités|La capacité|L'aire|La monnaie|Le volume|Instant, durée, lecture de l'heure, calendrier"),
+cm:P("Table d'addition : milliers, dizaines et centaines de mille|Multiplier par 5, 10, 100, 1000|Suites arithmétiques ou géométriques|Double, triple, quadruple|Compléter à 10, 100, 1000 ; ajouter 9, 19, 29, 99|Encadrer un résultat|Estimer un ordre de grandeur")},
+5:{num:P("Les nombres entiers jusqu'à 999 999|Le million|Les nombres jusqu'à 10 000 000|Les centaines de millions|Nombres décimaux à un chiffre après la virgule|Nombres décimaux à deux ou trois chiffres|Comparaison des nombres décimaux|Fractions simples : 1/2, 1/3, 1/4, 1/5, 1/10"),
+ope:P("Addition : sens, propriétés, techniques|Soustraction : sens, propriétés, techniques|Multiplication : sens, propriétés, techniques|Division : sens, quotient exact|Multiples et diviseurs d'un nombre|Division avec reste et par encadrement|Division : technique|Nombres pairs et impairs|Caractères de divisibilité par 2, 3, 5, 9, 10|Décomposition en produit de facteurs|Nombres premiers|Addition et soustraction de mesures avec conversions|Addition et soustraction des décimaux|Multiplication des décimaux"),
+pb:P("Situations-problèmes de la vie courante|Tableaux de proportionnalité|Coefficient de proportionnalité|Propriété de linéarité|Règle de trois|Partages égaux|Représentations graphiques|Plans et échelles|Pourcentages"),
+gm:P("Polygones|Triangles|Utilisation de l'équerre|Trapèze, parallélogramme, losange|Différents angles ; bissectrice|Parallélépipède rectangle et cube|Cercle et disque|Cylindre|Agrandissement et réduction|Symétrie axiale"),
+mes:P("Longueur : unités, conversions|Masse : unités, conversions|Durée : unités, conversions, lecture de l'heure|Monnaie : échanges, appoint|Périmètres du carré, du rectangle, du triangle|Aires : unités, conversions|Capacité : unités, conversions|Volume : m³, dm³, cm³|Périmètre du cercle"),
+cm:P("Tables de multiplication de 2 à 9|Comptage de 1 en 1, 2 en 2, 5 en 5, 10 en 10|Encadrement entre deux dizaines, centaines, milliers|Multiplication par 10, 100, 1000|Moitié, double, quadruple|Multiplication par 50, 25, 11|Division par 4, 25, 50")},
+6:{num:P("Grands nombres : comparaison, rangement|Numération romaine|Nombres décimaux : ordre, intercalation, encadrement|Fractions simples, fractions égales|Valeur décimale approchée d'une fraction|Comparaison des fractions"),
+ope:P("Addition et soustraction des entiers : techniques|Multiplication des entiers : techniques|Division des entiers : encadrement du quotient|Division des entiers : technique, quotient exact|Cas particuliers de la division (zéros)|Multiples et diviseurs d'un nombre|Caractères de divisibilité par 2, 3, 5, 9, 10|Nombres premiers|Décomposition en facteurs premiers|Multiplication des nombres décimaux|Division des entiers : quotient décimal|Division des nombres décimaux|Addition et soustraction de fractions de même dénominateur|Opérations sur les mesures de durées"),
+pb:P("Situations-problèmes de la vie courante|Tableau de proportionnalité|Représentation graphique|Partages proportionnels|Règle de trois|Pourcentage : taux d'intérêt, capital|Vitesse moyenne|Plans et échelles|Débit"),
+gm:P("Polygones convexes et concaves|Hauteurs d'un triangle|Triangle rectangle isocèle : construction|Trapèze : construction|Bissectrice d'un angle : construction|Parallélogramme et losange : diagonales, angles|Parallélogramme et losange : construction|Agrandissement et réduction|Cercle et disque|Hexagone régulier|Symétrie axiale : figures symétriques|Parallélépipède rectangle : patrons, construction|Cylindre : développement, construction"),
+mes:P("Mesure des angles : rapporteur|Périmètres : carré, rectangle, triangle|Longueur, masse, durée, capacité : conversions|Aires : conversions|Aire du carré, du rectangle, du triangle|Aire du trapèze, du parallélogramme, du losange|Aire des figures complexes|Périmètre du cercle|Mesures agraires : ha, a, ca|Aire des faces du pavé droit et du cube|Aire du disque et du cylindre|Volume : unités|Volume du cube, du pavé droit, du cylindre|Rapport entre capacité et volume|Masse volumique, densité"),
+cm:P("Compléments à 100|Addition rapide par les propriétés|Multiplication par 10, 100, 1000|Multiplication rapide : 26 × 12 = (26 × 10) + (26 × 2)|Multiplication et division d'un décimal par 10, 100, 1000|Multiplication par 25, 50, 75, 11|Ordre de grandeur d'un produit ou d'un quotient")}
+};
+
+/* Autres disciplines */
+const SENS={1:P("Long, court|Haut, bas|Devant, derrière|Dans, sur|Dessus, dessous|Étendre, plier|Gros, mince|Plein, vide|Près, loin|Blanc, noir|Vert, rouge|Bleu, jaune|Classement d'objets d'après leurs couleurs|Salé, sucré|Aigre, amer|Identifier en goûtant|Bonnes et mauvaises odeurs|Identifier en sentant|Dur, mou|Identifier en touchant|Bruit, cri, son|Identifier en écoutant|Maigre, gras|Pointu, tranchant|Lourd, léger|Fort, faible|Froid, chaud"),
+2:P("Intérieur, extérieur|Large, étroit|Épais, gros, mince|Mobile, immobile|Lent, rapide|Clair, sombre|Piquant, fade|Identifier en goûtant|Odeurs fortes, odeurs piquantes|Identifier en sentant|Sec, humide, mouillé|Rugueux, lisse|Identifier en touchant|Bruit, cri, son|Cause et direction du son|Son grave, son aigu|Identifier en écoutant|Marron, gris|Brun, violet|Orange, rose, multicolore|Objet brillant, objet terne|Transparent, opaque|Classement d'objets d'après la couleur|Rond, ovale|Identifier d'après la forme|Fragile, solide|Froid, tiède, chaud")};
+const DESS12=P("Alignement des traits et des ronds|Lignes horizontales et verticales|Ponts et creux|Cannes et ondulés|Boucles, créneaux, dents de scie|Dessin d'un objet de la leçon de langage|Jeux d'alternance des tracés|Jeux d'inversion des tracés|Dessin simple de la leçon de lecture|Coloriage des lettres dessinées|Stylisation d'un objet déjà étudié|Dessin de la leçon de calcul|Dessin libre");
+const DESS34=P("Dessin d'un objet de la classe|Dessin d'un animal (leçon de lecture)|Dessin de la leçon de vocabulaire|Dessin de la leçon de géométrie|Dessin géométrique (leçon de calcul)|Stylisation d'un objet (élocution)|Stylisation d'un instrument aratoire|Illustration d'une leçon de récitation|Stylisation d'un animal domestique|Dessin se rapportant à un récit|Stylisation d'un oiseau|Frises avec motifs végétaux|Décoration de la bordure d'un cadre|Dessin d'un outil d'ouvrier|Dessin d'un insecte|Frises avec motifs géométriques|Dessin libre");
+const DESS56=P("Ligne d'horizon|Place de l'objet par rapport à la ligne d'horizon|Couleurs de base : jaune, rouge, bleu|Frises avec points et lignes|Couleurs complémentaires : orangé, violet, vert|Stylisation d'un objet déjà vu|Dessin d'une feuille (sciences d'observation)|Dessin d'un animal domestique|Reproduction d'un objet du folklore local|Reproduction d'un outil (histoire)|Illustration d'un devoir de rédaction|Dessin d'un motif (géographie)|Stylisation d'une fleur|Dessin d'une fleur|Frise avec des fleurs|Dessin à vue d'un insecte|Reproduction d'un objet de l'artisanat local|Dessin d'une personne en action|Croquis côté d'un objet de la classe|Dessin de mémoire|Illustration d'un conte|Dessin libre");
+const OTH={
+ecr:{1:P("Exercices graphiques (traits, ronds, ponts, boucles)|Une lettre-son dans un mot signifiant (saisir la lettre)|Copie d'un mot|Copie d'une phrase"),2:P("Nommer et réciter les lettres de l'alphabet|Écriture d'imprimerie, cursive, majuscule|Enchaîner les lettres dans un mot|Copier une phrase|Copier un court texte"),3:P("Copier une phrase en respectant les lignes|Enchaîner les lettres|Copier un court texte"),4:P("Copier un texte avec soin|Écrire entre deux lignes|Écriture lisible et appliquée"),5:P("Copier un texte avec soin|Écriture rapide et lisible"),6:P("Copier un texte avec soin|Écriture rapide et lisible")},
+ort:{1:P("Initiation à l'orthographe : copier un mot sans faute|Initiation à l'orthographe : copier une phrase|Initiation à l'orthographe : mots-clés de la lecture"),2:P("Initiation à l'orthographe : mots-clés|Initiation à l'orthographe : accords de base|Initiation à l'orthographe : mots-outils")},
+lec:{1:P("Prérequis : schéma corporel, latéralisation|Prérequis : éducation sensorielle|Prérequis : exercices graphiques|Lecture : de la phrase au mot-clé (saisir la phrase-clé)|Lecture : du mot à la lettre-son (saisir la lettre)"),2:P("Lecture d'un texte : observation globale du texte|Lecture : recherche d'informations dans le texte|Lecture : hypothèses de sens et lecture silencieuse|Lecture : compréhension du texte|Lecture : exercices sur la forme, le sens, le sens en contexte")},
+mus:{1:P("Chant au choix du maître, lié au centre d'intérêt|L'hymne national du Mali"),2:P("Chant au choix du maître, lié au centre d'intérêt|L'hymne national du Mali"),3:P("Culture auditive : voix parlée, voix chantée|Chant lié au centre d'intérêt"),4:P("Culture vocale : articuler voyelles et consonnes|Vocalises|Chants locaux et nationaux"),5:P("Définition de la musique|Les différents sons|La portée|Culture vocale et auditive|Chants locaux et nationaux|Les instruments de musique : classification"),6:P("Les notes : définition|Les figures de notes|Les noms de notes|Les instruments de musique : classification")},
+tech:{1:P("Observation des outils du milieu|Confection d'un objet simple (carton, banco)"),2:P("Observation des outils du milieu|Confection d'un objet simple (carton, banco)"),3:P("Révision des 1ère et 2ème années|Identification des outils : cisailles, pinces, tenailles, scies, rabot"),4:P("Identification des outils : cisailles, pinces, tenailles, scies, rabot"),5:P("Confection d'objets simples en usage dans le milieu (bois, métal, carton, banco)"),6:P("Confection d'objets simples en usage dans le milieu (bois, métal, carton, banco)")},
+ecf:{3:P("Alimentation : étude des ustensiles de cuisine|Alimentation : entretien des ustensiles de cuisine|Entretien de la salle de classe, utilisation des poubelles|Entretien des toilettes|Couture : étude du matériel de couture"),4:P("Notion sommaire sur les groupes d'aliments|Entretien de la maison : chambre, cour, cuisine, toilette|Couture : les sens d'un tissu|Couture : le point devant, le point de bâti"),5:P("Classification des aliments : fruits et légumes|Achat de quelques aliments : les œufs|Hygiène des aliments|Entretien du linge : lavage et repassage|Lutte contre les parasites de la maison|Entretien du bébé|Allaitement maternel|Préparation de l'eau de santé|Couture : points de base (arrière, piqûre)|Couture : points d'ornement (tige, chaînette)|Le raccommodage"),6:P("Alimentation équilibrée|Les différents modes de cuisson|Conservation des aliments à la maison|Évacuation des matières usées|Notion de budget familial|Conduite du sevrage|Couture : les coutures d'assemblage|Couture : pose d'un bouton")},
+eps:{all:P("Échauffement et exercices d'assouplissement|Course de vitesse|Saut en longueur|Lancer|Jeux collectifs|Jeux traditionnels maliens|Gymnastique au sol")},
+rec:{all:P("Poème au programme (saisir le titre)|Comptine|Poésie sur la nature")},
+ln:{all:P("Lecture en langue nationale|Écriture en langue nationale|Expression orale en langue nationale")},
+eo:{1:P(""),2:P("")}
+};
+function band(c,k){const o=OTH[k];return(o&&(o[c]||o.all))||[]}
+
+/* Contenus proposés (puces) pour une classe et une discipline : {l: titre, ci: centre d'intérêt, ctx: précisions du programme} */
+function chipsFor(id,c){
+  const out=[];const add=(l,ci,ctx)=>{l=String(l||"").trim();if(l&&!out.some(x=>x.l===l))out.push({l,ci:ci||"",ctx:ctx||""})};
+  const cells=(s,ci)=>String(s||"").split(";").forEach(x=>add(x,ci));
+  if(id==="lang")(LANG[c]||[]).forEach(r=>add(r[0],r[0],"Objectifs communicatifs du programme : "+r[1]+". Contenus linguistiques : "+r[2]+". Langage uniquement ORAL (dialogues, jeux de rôle, images)."));
+  else if(["lec","voc","gra","con","ort","dic","eo","exe"].includes(id)&&FR[c]){
+    const ix={gra:1,con:2,ort:3,dic:3,eo:4,exe:5,voc:6}[id];
+    FR[c].forEach(r=>{if(id==="lec")add(r[0],r[0]);else if(id==="voc"){add(r[0],r[0]);cells(r[6],r[0])}else cells(r[ix],r[0])});
+    if(id==="lec"||id==="voc")out.forEach(x=>{if(!x.ci)x.ci=x.l});
+  }
+  else if(MATH[c]&&MATH[c][id])MATH[c][id].forEach(x=>add(x,MAT_DOM[id]));
+  else if(id==="sens")(SENS[c]||[]).forEach(x=>add(x,"Exercices sensoriels"));
+  else if(id==="dess")(c<=2?DESS12:c<=4?DESS34:DESS56).forEach(x=>add(x));
+  else if(id==="ecm"||id==="ecc"||id==="ecmm"){const k=id==="ecm"?"ecm"+c:id==="ecc"?"ecc"+c:"ecmm"+c;(LISTS[k]||[]).forEach(x=>add(x))}
+  else if(["so","his","geo"].includes(id))(LISTS[id+c]||[]).forEach(x=>add(x));
+  else band(c,id).forEach(x=>add(x));
+  return out;
+}
+const discOf=id=>[id,DL[id]||id];
+const discsFor=(c,type)=>{const ids=AV[c].filter(x=>x!=="autre");const ex=type==="fiche"?[]:(c>=4?["fr_all","ma_all","so_all"]:["fr_all","ma_all"]);return[...ids,...ex,"autre"].map(discOf)};
+
+/* ============ Types de documents ============ */
+const TYPES={
+fiche:{lab:"Fiche de cours",sub:"Fiche de préparation APC : C.I, thème, O.P.O, stratégies, évaluation",ic:"📖",file:"Fiche"},
+situation:{lab:"Situation d'apprentissage",sub:"Contexte, circonstance, consignes, support et corrigé",ic:"✨",file:"Situation"},
+sujet:{lab:"Sujet d'examen",sub:"Sujet type examen avec corrigé et barème",ic:"📝",file:"Sujet"},
+integ:{lab:"Fiche d'intégration",sub:"Jusqu'à 5 leçons, 3 phases",ic:"✅",file:"Integration"}
+};
+
+/* ============ État ============ */
+const DEF={classe:4,disc:"num",theme:"",no:"1",duree:"30",effectif:"50",date:today(),rlp:"",livre:"",section:"",manuel:"",page:"",ci:"",ctx:"",nq:"6",total:"10",typeEp:"Évaluation",duree2:"1 heure",nlec:"3",lecons:"",comp:""};
+let F=Object.assign({},DEF,ls.get("btech_form",{}),{date:today()});
+let SET=Object.assign({maitre:"",ecole:""},ls.get("btech_set",{}));
+let view="home",curType="fiche",curDoc=null,aborter=null,THEME_INP=null;
+const saveF=()=>ls.set("btech_form",F);
+
+/* ============ Navigation ============ */
+const app=$("#app");
+function go(v,type){view=v;if(type)curType=type;render();scrollTo(0,0)}
+$("#back").onclick=()=>go(view==="result"?"form":"home");
+$("#bdocs").onclick=()=>go("docs");
+$("#bset").onclick=()=>go("set");
+function render(){
+  $("#back").hidden=view==="home";
+  app.replaceChildren();
+  ({home:vHome,form:vForm,result:vResult,docs:vDocs,set:vSet})[view]();
+}
+
+/* ============ Accueil ============ */
+function vHome(){
+  app.append(el("div",{class:"hero"},el("h2",null,"Bonjour, "+(SET.maitre||"Professeur")),el("p",null,"Fiches, situations et sujets conformes à l'APC du Mali, de la 1ère à la 6ème année, prêts à imprimer."),el("div",{class:"steps"},el("span",null,"1 Choisir"),el("span",null,"2 Générer"),el("span",null,"3 Télécharger"))));
+  app.append(el("h3",{class:"sec"},"Créer"));
+  const box=el("div");
+  for(const k in TYPES){const t=TYPES[k];box.append(el("button",{class:"card",onclick:()=>go("form",k)},el("div",{class:"ic"},t.ic),el("div",null,el("b",null,t.lab),el("small",null,t.sub))))}
+  app.append(box);
+  app.append(el("h3",{class:"sec"},"Mes documents"));
+  app.append(el("button",{class:"card",onclick:()=>go("docs")},el("div",{class:"ic",style:"background:#444"},"📁"),el("div",null,el("b",null,"Retrouver mes documents"),el("small",null,(ls.get("btech_docs",[]).length)+" document(s) enregistré(s) sur cet appareil"))));
+  app.append(el("div",{class:"note"},"Les thèmes proposés sont des suggestions tirées du programme et des manuels courants. Vérifie toujours avec ton guide du maître : tu peux écrire le thème exact de ta leçon."));
+}
+
+/* ============ Formulaire ============ */
+const fld=(l,i,h)=>el("label",{class:"fld"},el("span",null,l),i,h?el("small",null,h):null);
+function sel(name,opts,onch){const s=el("select");opts.forEach(([v,t])=>{const o=el("option",{value:v},t);if(String(v)===String(F[name]))o.selected=true;s.append(o)});s.onchange=()=>{F[name]=s.value;saveF();onch&&onch()};return s}
+function inp(name,at={}){const i=el("input",at);i.value=F[name]??"";i.oninput=()=>{F[name]=i.value;saveF()};return i}
+function area(name,at={}){const i=el("textarea",at);i.value=F[name]??"";i.oninput=()=>{F[name]=i.value;saveF()};return i}
+
+function vForm(){
+  const type=curType,t=TYPES[type];
+  app.append(el("h2",{style:"margin:6px 2px 12px"},t.ic+" "+t.lab));
+  const f=el("div",{class:"form"});
+  const chips=el("div",{class:"chips"});
+  let themeInp=null;
+  const discSel=el("div");
+  function drawDisc(){
+    const list=discsFor(+F.classe,type);
+    if(!list.some(d=>d[0]===F.disc))F.disc=list[0][0];
+    discSel.replaceChildren(fld("Discipline",sel("disc",list.map(d=>[d[0],d[1]]),drawChips)));
+    drawChips();
+  }
+  function drawChips(){
+    chips.replaceChildren();
+    if(type==="integ")return;
+    chipsFor(F.disc,+F.classe).forEach(x=>chips.append(el("button",{type:"button",class:"chip",onclick:()=>{F.theme=x.l;F.ci=x.ci;F.ctx=x.ctx;if(themeInp)themeInp.value=x.l;saveF()}},x.l)));
+    chips.append(el("button",{type:"button",class:"chip",style:"border-style:dashed",onclick:e=>moreIdeas(e.currentTarget)},"✨ Plus d'idées (IA)"));
+  }
+  f.append(fld("Classe",sel("classe",CL.map((c,i)=>[i+1,c]),drawDisc)));
+  f.append(discSel);
+  THEME_INP=null;
+  if(type!=="integ"){
+    themeInp=THEME_INP=inp("theme",{placeholder:type==="sujet"?"Ex. Numération, opérations et géométrie (1er trimestre)":"Ex. Les milliers",autocomplete:"off"});themeInp.addEventListener("input",()=>{F.ci="";F.ctx="";saveF()});
+    f.append(fld(type==="sujet"?"Programme couvert / thème":"Thème de la leçon",themeInp,"Choisis une suggestion ou écris ton thème exact."));
+    f.append(chips);
+  }
+  if(type==="fiche"){
+    f.append(el("div",{class:"row2"},fld("Fiche n°",inp("no",{inputmode:"numeric"})),fld("Durée (min)",inp("duree",{inputmode:"numeric"}))));
+    f.append(el("div",{class:"row2"},fld("Effectif",inp("effectif",{inputmode:"numeric"})),fld("Date",inp("date"))));
+    f.append(fld("Section (facultatif, ex. A)",inp("section",{placeholder:"A"})));
+    f.append(fld("R.L.P (rappel de la leçon précédente)",inp("rlp"),"Facultatif : l'IA le propose si tu laisses vide."));
+    f.append(el("div",{class:"row2"},fld("Manuel",sel("manuel",[["","Non précisé"],["Djoliba (français)","Djoliba (français)"],["Donniya (ECM)","Donniya (ECM)"],["Horizons d'Afrique","Horizons d'Afrique"],["Pour Tous","Pour Tous"],["Guide du maître","Guide du maître"],["Livre de l'élève","Livre de l'élève"],["Autre","Autre"]])),fld("Page",inp("page",{inputmode:"numeric",placeholder:"Ex. 52"}))));
+  }
+  if(type==="situation"){
+    f.append(fld("Compétence visée (facultatif)",inp("comp")));
+    f.append(el("div",{class:"row2"},fld("Nombre de consignes",inp("nq",{inputmode:"numeric"})),fld("Total des points",inp("total",{inputmode:"numeric"}))));
+  }
+  if(type==="sujet"){
+    f.append(el("div",{class:"row2"},fld("Type d'épreuve",sel("typeEp",["Évaluation","Devoir","Composition","Examen blanc","Test de passage"].map(x=>[x,x]))),fld("Durée",inp("duree2"))));
+    f.append(el("div",{class:"row2"},fld("Nombre d'exercices",inp("nq",{inputmode:"numeric"})),fld("Total des points",inp("total",{inputmode:"numeric"}))));
+  }
+  if(type==="integ"){
+    f.append(fld("Nombre de leçons (1 à 5)",sel("nlec",[1,2,3,4,5].map(n=>[n,String(n)]))));
+    f.append(fld("Titres des leçons (une par ligne)",area("lecons",{rows:5,placeholder:"Les milliers\nLire et écrire les milliers\nComparer les milliers"}),"Ce sont les leçons que la situation d'intégration doit réunir."));
+    f.append(fld("Thème de la semaine / de l'unité (facultatif)",inp("theme")));
+  }
+  app.append(f);
+  app.append(el("div",{class:"bar"},el("button",{class:"btn w",onclick:()=>generate(type)},"✨ Générer")));
+  drawDisc();
+}
+
+async function moreIdeas(btn){
+  btn.disabled=true;const old=btn.textContent;btn.textContent="Recherche…";
+  try{
+    const d=discOf(F.disc);
+    const r=await aiGenerate(`Tu es un conseiller pédagogique de l'enseignement fondamental du Mali (APC). Propose 10 titres de leçons courts du programme malien pour : classe ${CL[F.classe-1]}, discipline ${d[1]}. Réponds uniquement par un tableau JSON de chaînes, sans texte autour.`);
+    const arr=JSON.parse(r.text.slice(r.text.indexOf("["),r.text.lastIndexOf("]")+1));
+    const box=btn.parentElement;
+    arr.slice(0,10).forEach(x=>{x=S_(x);box.insertBefore(el("button",{type:"button",class:"chip",onclick:()=>{F.theme=x;F.ci="";F.ctx="";if(THEME_INP)THEME_INP.value=x;saveF()}},x),btn)});
+    btn.remove();
+  }catch(e){btn.disabled=false;btn.textContent=old;toast("Impossible pour le moment : "+(e.message||e.code||"erreur"))}
+}
+function toast(m,ok){const t=el("div",{class:ok?"note":"err",style:"position:fixed;left:14px;right:14px;bottom:80px;z-index:60"},m);document.body.append(t);setTimeout(()=>t.remove(),4500)}
+
+/* ============ Prompts ============ */
+const CONTEXT=`Tu es un conseiller pédagogique expert de l'enseignement fondamental du Mali (1er cycle, 1ère à 6ème année) et de l'Approche Par les Compétences (APC). Tu connais les programmes officiels maliens, les guides du maître et les livres de l'élève utilisés dans les écoles maliennes.
+Règles obligatoires :
+- Contenu SIMPLE, CLAIR, facile à comprendre et réduit : une seule idée principale par séance de 30 minutes, même si le guide du maître en propose davantage.
+- Activités réalisables DANS la salle de classe (jamais de sortie), avec du matériel local (craie, tableau noir, ardoises, cailloux, bâtonnets, graines, objets de la classe).
+- Exemples et noms maliens (Fatoumata, Moussa, Awa, Bamako, Ségou, le marché, le mil, le karité, le fleuve Niger, les F CFA).
+- Français correct, phrases courtes adaptées à l'âge des élèves de la classe indiquée.
+- Vocabulaire pédagogique malien : C.I (centre d'intérêt), O.P.O (objectif pédagogique opérationnel), R.L.P (rappel de la leçon précédente), pré-évaluation, trace écrite.
+- N'invente jamais de numéro de page : si l'enseignant n'en donne pas, écris « selon le livre de l'élève ».
+- Réalité MALIENNE : exemples, noms (Moussa, Fanta, Bakary, Awa, Oumou), lieux (village, marché de Bamako, champ de mil, fleuve Niger), objets, aliments et situations familiers aux élèves maliens.
+- O.P.O : verbes d'action simples et observables à l'infinitif (3 objectifs au plus).
+- Stratégies SIMPLES : techniques T.I (travail individuel), T.G (travail en groupe), T.C (travail collectif) ; consignes courtes du maître ; réponses attendues des élèves courtes ; phrases faciles.
+- Respecte les contenus du programme officiel du 1er cycle (DNEF) fournis ci-dessous quand ils existent.
+- Réponds UNIQUEMENT avec un objet JSON valide (sans texte avant ou après, sans balises markdown), en échappant correctement les guillemets et les retours à la ligne.`;
+
+function discRules(id){
+  const r=[];
+  if(id==="ecr")r.push("ÉCRITURE : utilise toujours les minuscules script (jamais cursives) pour les lettres et leurs décompositions. Méthode courte : mot ou phrase au tableau, pré-évaluation « Écris : <mot> », dialogue Maître/Élèves, étapes identification, lecture, décomposition, écriture.");
+  if(id==="voc")r.push("VOCABULAIRE USUEL : dans « contenu », mets d'abord « Exploitation » (lecture et compréhension du 1er paragraphe du texte de l'élève ; s'il est très court, ajoute le 2e), puis « Acquisition des nouveaux mots ». Dans ce texte retiens un nom, un verbe et un adjectif à étudier et remplis « mots » (nom, verbe, adjectif, autre mot). Évaluation : employer chaque mot dans une phrase. Le champ « texte » contient le paragraphe exploité ; si tu n'as pas le texte du livre, propose un court texte original et ajoute « (texte proposé) ».");
+  if(["num","ope","gm","mes","pb","cm","ma_all"].includes(id))r.push("MATHÉMATIQUES : pars toujours d'un matériel concret ou d'une situation vécue, puis passe au schéma et au nombre ; vérifie que tous les calculs et réponses sont EXACTS.");
+  if(id==="lang")r.push("LANGAGE (1ère/2ème année) : séance UNIQUEMENT ORALE (pas de lecture ni d'écriture). Utilise images, objets, dialogues courts et jeu de rôle ; l'élève répète, puis joue le dialogue. Phrases très courtes.");
+  if(id==="sens")r.push("EXERCICES SENSORIELS : manipuler, goûter, sentir, toucher ou écouter des objets réels du milieu (mil, mangue, tamarin, pagne, calebasse…) ; classer ; nommer.");
+  if(id==="lec")r.push("LECTURE : observation du texte (titre, illustration), lecture silencieuse, lecture magistrale, questions de compréhension, lecture par les élèves.");
+  if(["ecm","ecc","ecmm"].includes(id))r.push("ECM : pars d'une situation vécue à l'école ou au village, fais discuter, puis dégage une règle simple à retenir (« Je retiens »).");
+  if(["his","geo"].includes(id))r.push("HISTOIRE/GÉOGRAPHIE : utilise un document (carte, image, récit court), une enquête ou une observation du milieu ; fais dégager l'essentiel en 2 phrases.");
+  if(["his","geo","so","ecm","ecc","ecmm","so_all"].includes(id))r.push("Reste fidèle à des faits exacts et connus du programme malien ; pas d'information douteuse.");
+  if(id==="gra"||id==="con"||id==="ort"||id==="dic")r.push("Les exemples de phrases sont courts, corrects et tirés de la vie malienne.");
+  return r.join("\n");
+}
+function livreOf(f){return [f.manuel,f.page?"p. "+f.page:""].filter(Boolean).join(", ")||f.livre||""}
+function head(f){const d=discOf(f.disc);return `Classe : ${CL[f.classe-1]}\nDiscipline : ${d[1]}${f.disc==="autre"?" (précisée dans le thème)":""}`}
+
+function buildPrompt(type,f){
+  const rules=discRules(f.disc);
+  if(type==="fiche")return `${CONTEXT}\n${rules}\n\nPrépare une FICHE DE PRÉPARATION selon le MODÈLE MALIEN APC pour :\n${head(f)}\nThème de la leçon : ${f.theme}${f.ci?"\nCentre d'intérêt imposé (programme officiel) : "+f.ci:""}${f.ctx?"\nProgramme officiel : "+f.ctx:""}\nDurée : ${f.duree} minutes\nEffectif : ${f.effectif} élèves\nLivre / guide : ${livreOf(f)||"non précisé"}\nR.L.P fourni : ${f.rlp||"(à proposer)"}\n\nStructure JSON exacte :\n{"ci":"centre d'intérêt (2 à 4 mots)","theme":"titre court de la leçon","rlp":"rappel de la leçon précédente en une phrase","contenu":["Exploitation du corpus","Découverte de la règle","Application de la règle"],"opo":["exploiter le corpus","découvrir la règle","appliquer la règle"],"pre":"une question orale courte qui prépare la leçon","document":"ex. Livre de Français 4ème Année, Collection DJOLIBA, page : 6 (ou « selon le livre de l'élève »)","materiel":"ex. Tableau, corpus, craie, chiffon","texte":"corpus, texte ou support court (ou chaîne vide)","rows":[{"m":"-fait lire silencieusement le corpus (contrôle)","e":"-lit"},{"m":"-pose les questions suivantes :\\n*première question ?\\n*deuxième question ?","e":"-répond"},{"m":"-fait découvrir la règle","e":"-découvre"},{"m":"Exercice : fait traiter l'exercice du livre page 6.","e":"-exécute"}],"expl":["la règle ou le résumé à retenir, en 2 à 4 phrases très simples"],"mots":{"nom":[],"verbe":[],"adjectif":[],"autre":[]},"eval":["Fait traiter l'exercice du livre page 6."]}\nRÈGLES DU MODÈLE : « contenu » = 3 à 4 étapes de la leçon (groupes nominaux) ; « opo » = le même nombre d'objectifs, chacun un verbe à l'infinitif complété (l'application ajoute « À la fin de la leçon, l'élève doit être capable de : ») ; « rows » = 6 à 10 lignes, « m » = ce que fait le maître (verbe à la 3ème personne : « fait lire », « pose », « fait découvrir »), « e » = réponse très courte de l'élève (« lit », « répond », « découvre », « exécute ») ; la dernière ligne de « rows » est l'exercice ; « eval » = la consigne d'évaluation (exercice du livre ou 1 à 3 questions avec réponse entre parenthèses). Toute la séance tient dans ${f.duree} minutes. « mots » reste vide sauf pour le vocabulaire.`;
+  if(type==="situation")return `${CONTEXT}\n${rules}\n\nCrée une SITUATION D'APPRENTISSAGE (situation-problème APC) pour :\n${head(f)}\nThème : ${f.theme}\nCompétence : ${f.comp||"(à formuler)"}\nNombre de consignes : ${f.nq}\nTotal : ${f.total} points\n\nStructure JSON exacte :\n{"titre":"titre court","competence":"compétence de base visée","contexte":"2 à 4 phrases présentant un contexte de vie malien familier aux élèves","circonstance":"1 à 2 phrases : le problème rencontré","support":"description précise du document, tableau ou figure à joindre, avec toutes les valeurs (ou chaîne vide)","consignes":[{"n":1,"texte":"consigne précise","points":2}],"corrige":[{"n":1,"reponse":"réponse attendue détaillée"}],"criteres":[{"nom":"C1 : interprétation correcte de la situation","points":0}]}\nLa somme des points des consignes vaut ${f.total}. Les critères d'évaluation sont : C1 interprétation correcte, C2 utilisation correcte des outils de la discipline, C3 cohérence de la production, plus un critère de perfectionnement.`;
+  if(type==="sujet")return `${CONTEXT}\n${rules}\n\nCrée un SUJET D'EXAMEN avec corrigé et barème :\n${head(f)}\nType d'épreuve : ${f.typeEp}\nProgramme couvert : ${f.theme||"programme du trimestre"}\nDurée : ${f.duree2}\nNombre d'exercices : ${f.nq}\nTotal : ${f.total} points\n\nStructure JSON exacte :\n{"titre":"intitulé de l'épreuve","duree":"${f.duree2}","total":${f.total},"parties":[{"titre":"Exercice 1 : ...","consigne":"énoncé commun (ou chaîne vide)","questions":[{"n":"1","texte":"question","points":1,"reponse":"réponse attendue"}]}]}\nLa somme de tous les points vaut exactement ${f.total}. Progression du facile au difficile, adaptée à la classe.`;
+  const ls_=f.lecons.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,+f.nlec||5);
+  return `${CONTEXT}\n${rules}\n\nPrépare une FICHE D'INTÉGRATION (activité d'intégration APC) :\n${head(f)}\nThème : ${f.theme||"(déduis-le des leçons)"}\nLeçons à intégrer (${ls_.length}) :\n- ${ls_.join("\n- ")||"(à proposer)"}\n\nStructure JSON exacte :\n{"titre":"titre","competence":"compétence visée","lecons":["titre des leçons intégrées"],"situation":"situation d'intégration : contexte et circonstance en 3 à 5 phrases","consignes":["consigne 1","consigne 2"],"phases":[{"nom":"Phase 1 : Présentation de la situation","duree":"10 min","m":"activité du maître","e":"activité des élèves"},{"nom":"Phase 2 : Résolution","duree":"20 min","m":"...","e":"..."},{"nom":"Phase 3 : Correction et remédiation","duree":"10 min","m":"...","e":"..."}],"corrige":["réponse attendue à chaque consigne"],"remediation":"2 à 3 activités de remédiation simples"}\nLa situation fait appel à TOUTES les leçons listées. Exactement 3 phases.`;
+}
+
+/* ============ Construction des documents (blocs) ============ */
+function mkDoc(type,f,j){
+  const d=discOf(f.disc),cl=CL[f.classe-1];
+  const foot=SET.maitre?"Conçu par "+SET.maitre+(SET.ecole?" · "+SET.ecole:""):"";
+  let doc;
+  if(type==="fiche"){
+    const mots=j.mots||{};const m={nom:A_(mots.nom),verbe:A_(mots.verbe),adjectif:A_(mots.adjectif),autre:A_(mots.autre)};
+    const ord=n=>n===1?"1ère":n+"ème";
+    const dash=s=>String(s||"").replace(/^\s*[-*•–]\s*/,"").trim();
+    const mline=l=>/^\s*(-|\*|•|–|Exercice|Retiens)/i.test(l)?l.replace(/^\s*[•–]/,"-"):"-"+l.trim();
+    const eline=l=>{l=String(l||"").trim();return l&&!/^[-•–]/.test(l)?"-"+l:l.replace(/^[•–]/,"-")};
+    const tl=["gra","con","ort","dic"].includes(f.disc)?"Corpus":["lec","voc"].includes(f.disc)?"Texte":"Support";
+    doc={orient:"land",title:`Fiche ${f.no} ${d[1]} ${cl} ${f.theme}`,blocks:[{k:"fiche",
+      head:{no:String(f.no||"1").padStart(2,"0"),disc:d[1].split("·").pop().trim(),cours:ord(+f.classe)+(f.section?" "+f.section:" année"),duree:f.duree+" min",effectif:f.effectif,date:f.date,rlp:S_(j.rlp)||f.rlp},
+      ci:f.ci||S_(j.ci),theme:S_(j.theme)||f.theme,contenu:A_(j.contenu).map(dash),opo:A_(j.opo).map(dash),pre:S_(j.pre),
+      document:S_(j.document)||livreOf(f),materiel:S_(j.materiel),texteLabel:tl,texte:S_(j.texte),
+      rows:(Array.isArray(j.rows)?j.rows:[]).map(r=>({m:S_(r.m).split("\n").map(mline).join("\n"),e:S_(r.e).split("\n").map(eline).join("\n")})),expl:A_(j.expl),mots:m,eval:A_(j.eval)}]};
+  }else if(type==="situation"){
+    const cons=(j.consignes||[]).map((c,i)=>[String(c.n??i+1),S_(c.texte),S_(c.points)]);
+    const cor=(j.corrige||[]).map((c,i)=>[String(c.n??i+1),S_(c.reponse)]);
+    const b=[{k:"title",t:"Situation d'apprentissage",s:S_(j.titre)},{k:"kv",rows:[["Classe",cl],["Discipline",d[1]],["Thème",f.theme],["Total",f.total+" points"]]},
+      {k:"kv",rows:[["Compétence",S_(j.competence)]]},{k:"h",t:"Contexte"},{k:"p",t:S_(j.contexte)},{k:"h",t:"Circonstance"},{k:"p",t:S_(j.circonstance)}];
+    if(S_(j.support))b.push({k:"h",t:"Support / Figure"},{k:"box",t:S_(j.support)});
+    b.push({k:"h",t:"Consignes"},{k:"table",head:["N°","Consigne","Points"],w:[8,80,12],rows:cons});
+    b.push({k:"pb"},{k:"title",t:"Corrigé",s:S_(j.titre)},{k:"table",head:["N°","Réponse attendue"],w:[10,90],rows:cor});
+    if(Array.isArray(j.criteres)&&j.criteres.length)b.push({k:"h",t:"Critères d'évaluation"},{k:"table",head:["Critère","Points"],w:[85,15],rows:j.criteres.map(c=>[S_(c.nom),S_(c.points)])});
+    doc={orient:"port",title:`Situation ${d[1]} ${cl} ${f.theme}`,blocks:b};
+  }else if(type==="sujet"){
+    const parts=Array.isArray(j.parties)?j.parties:[];
+    const b=[{k:"title",t:S_(j.titre)||f.typeEp,s:d[1]},{k:"kv",rows:[["Classe",cl],["Durée",S_(j.duree)||f.duree2],["Total",(S_(j.total)||f.total)+" points"]]},{k:"kv",rows:[["Nom et prénom",".............................................."],["Note",".... / "+f.total]]}];
+    parts.forEach(p=>{b.push({k:"h",t:S_(p.titre)});if(S_(p.consigne))b.push({k:"p",t:S_(p.consigne)});b.push({k:"table",head:["N°","Question","Points"],w:[8,80,12],rows:(p.questions||[]).map((q,i)=>[S_(q.n??i+1),S_(q.texte),S_(q.points)])})});
+    b.push({k:"pb"},{k:"title",t:"Corrigé et barème",s:S_(j.titre)||f.typeEp});
+    parts.forEach(p=>{b.push({k:"h",t:S_(p.titre)});b.push({k:"table",head:["N°","Réponse attendue","Points"],w:[8,80,12],rows:(p.questions||[]).map((q,i)=>[S_(q.n??i+1),S_(q.reponse),S_(q.points)])})});
+    doc={orient:"port",title:`Sujet ${d[1]} ${cl}`,blocks:b};
+  }else{
+    const b=[{k:"title",t:"Fiche d'intégration",s:S_(j.titre)},{k:"kv",rows:[["Classe",cl],["Discipline",d[1]]]},{k:"kv",rows:[["Compétence",S_(j.competence)]]},
+      {k:"h",t:"Leçons intégrées"},{k:"ul",items:A_(j.lecons)},{k:"h",t:"Situation d'intégration"},{k:"box",t:S_(j.situation)},{k:"h",t:"Consignes"},{k:"ul",items:A_(j.consignes)},
+      {k:"h",t:"Déroulement en 3 phases"},{k:"table",head:["Phase","Durée","Activité du maître","Activité des élèves"],w:[22,9,35,34],rows:(j.phases||[]).map(p=>[S_(p.nom),S_(p.duree),S_(p.m),S_(p.e)])},
+      {k:"h",t:"Corrigé"},{k:"ul",items:A_(j.corrige)},{k:"h",t:"Remédiation"},{k:"p",t:S_(j.remediation)}];
+    doc={orient:"port",title:`Integration ${d[1]} ${cl}`,blocks:b};
+  }
+  doc.type=type;doc.foot=foot;doc.cls=cl;doc.disc=d[1];doc.label=f.theme||S_(j.titre)||d[1];
+  return doc;
+}
+
+/* ============ Rendu HTML ============ */
+function renderDoc(doc){
+  const P=el("div",{class:"paper "+doc.orient});
+  for(const b of doc.blocks){
+    if(b.k==="title"){P.append(el("h2",null,b.t));if(b.s)P.append(el("div",{class:"sub"},b.s))}
+    else if(b.k==="kv")P.append(el("div",{class:"kv"},b.rows.map(r=>el("span",null,el("b",null,r[0]+" : "),r[1]))));
+    else if(b.k==="h")P.append(el("h3",null,b.t));
+    else if(b.k==="p")P.append(el("p",null,b.t));
+    else if(b.k==="box")P.append(el("div",{class:"box"},b.t));
+    else if(b.k==="ul")P.append(el("ul",null,b.items.map(x=>el("li",null,x))));
+    else if(b.k==="pb")P.append(el("div",{class:"html2pdf__page-break"}));
+    else if(b.k==="table")P.append(el("table",null,el("colgroup",null,b.w.map(w=>el("col",{style:"width:"+w+"%"}))),el("thead",null,el("tr",null,b.head.map(h=>el("th",null,h)))),el("tbody",null,b.rows.map(r=>el("tr",{style:"page-break-inside:avoid"},r.map(c=>el("td",null,c)))))));
+    else if(b.k==="fiche")P.append(renderFiche(b));
+  }
+  if(doc.foot)P.append(el("div",{class:"foot"},doc.foot));
+  return P;
+}
+function renderFiche(b){
+  const h=b.head,W=[4,5,12,12,8,48,11];
+  const L=(l,v)=>el("div",null,el("span",{class:"lab"},l),el("span",null," : "+v));
+  const out=el("div");
+  out.append(el("div",{class:"ft"},"Fiche de préparation N°"+h.no),
+    el("div",{class:"fh2"},el("div",null,L("Discipline",h.disc),L("Durée",h.duree),L("R.L.P",h.rlp)),el("div",{class:"r"},L("Cours",h.cours),L("Effectif",h.effectif),L("Date",h.date))));
+  const lab=(l,v)=>el("div",{class:"fl"},el("u",null,l),el("span",null," : "+v));
+  const sub=el("table",{class:"mt"},el("colgroup",null,[86,14].map(w=>el("col",{style:"width:"+w+"%"}))),
+    el("thead",null,el("tr",null,el("th",null,el("div",{class:"mh"},el("span",null,"Maître"),el("span",null,"Activités"),el("span"))),el("th",null,"Élève"))),
+    el("tbody",null,b.rows.map(r=>el("tr",null,el("td",null,r.m),el("td",null,r.e)))));
+  const st=el("td",null,
+    b.document&&lab("Document",b.document),
+    b.materiel&&lab("Matériel",b.materiel),
+    b.texte&&el("p",null,el("span",{class:"corp"},b.texteLabel||"Texte"),el("span",null," : "+b.texte)),
+    sub,
+    (b.expl.length>0)&&el("div",{class:"ret"},el("span",{class:"rl"},"Retiens"),el("span",null," : "+b.expl.join("\n"))),
+    !!(b.mots.nom.length||b.mots.verbe.length||b.mots.adjectif.length||b.mots.autre.length)&&el("table",{class:"sub2"},el("thead",null,el("tr",null,["Noms","Verbes","Adjectifs","Autres mots"].map(x=>el("th",null,x)))),el("tbody",null,el("tr",null,["nom","verbe","adjectif","autre"].map(k=>el("td",null,b.mots[k].join("\n")))))));
+  out.append(el("table",{class:"fiche"},el("colgroup",null,W.map(w=>el("col",{style:"width:"+w+"%"}))),
+    el("thead",null,el("tr",null,["C.I","Thème","Contenu","O.P.O","Pré-évaluation","Stratégies","Evaluation"].map(x=>el("th",null,x)))),
+    el("tbody",null,el("tr",null,
+      el("td",{class:"v"},el("div",{class:"vt",style:"font-style:italic"},b.ci)),el("td",{class:"v"},el("div",{class:"vt",style:"font-style:italic"},b.theme)),
+      el("td",null,b.contenu.map(x=>el("p",null,"-"+x))),
+      el("td",null,el("p",null,"A la fin de la leçon, l'élève doit être capable de :"),b.opo.map(x=>el("p",null,"-"+x))),
+      el("td",null,b.pre),st,
+      el("td",null,b.eval.map(x=>el("p",null,x)))))));
+  return out;
+}
+let zoomed=false;
+function fit(pv,paper){
+  const sz=paper.parentNode,s=zoomed?Math.min(1,pv.clientWidth*1.9/paper.offsetWidth):Math.min(1,pv.clientWidth/paper.offsetWidth);
+  paper.style.transform=`scale(${s})`;
+  sz.style.width=Math.ceil(paper.offsetWidth*s)+"px";sz.style.height=Math.ceil(paper.offsetHeight*s)+"px";
+  pv.style.overflowX=zoomed?"auto":"hidden";
+}
+
+/* ============ Génération ============ */
+function overlay(msg,onCancel){
+  const o=el("div",{class:"ovl"},el("div",null,el("div",{class:"spin"}),el("b",null,msg),el("p",{id:"prog",style:"color:var(--mu);font-size:14px;margin:6px 0 14px"},"Rédaction en cours… cela prend 20 à 60 secondes."),el("button",{class:"btn o",onclick:onCancel},"Annuler")));
+  document.body.append(o);return o;
+}
+async function generate(type){
+  const f=F;
+  if(type!=="integ"&&type!=="sujet"&&!f.theme.trim())return toast("Choisis ou écris un thème.");
+  if(type==="sujet"&&!f.theme.trim())f.theme="Programme du trimestre";
+  if(type==="integ"&&!f.lecons.trim())return toast("Écris au moins un titre de leçon.");
+  aborter=new AbortController();
+  const o=overlay("Création de ton document",()=>{aborter.abort();o.remove()});
+  try{
+    const r=await aiGenerate(buildPrompt(type,f),{signal:aborter.signal,onText:({text})=>{const p=$("#prog");if(p)p.textContent="Rédaction en cours… "+Math.min(99,Math.round(text.length/40))+" %"}});
+    if(r.truncated)throw new Error("Réponse trop longue. Choisis un thème plus précis et réessaie.");
+    const t=r.text.trim();let j;
+    try{j=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1))}catch(e){throw new Error("Réponse illisible. Relance la génération.")}
+    curDoc=mkDoc(type,f,j);curDoc.id=Date.now();curDoc.date=today();
+    saveDoc(curDoc);o.remove();go("result");
+  }catch(e){o.remove();if(e&&e.name!=="AbortError"&&!aborter.signal.aborted)toast(e.message||"Échec. Réessaie.")}
+}
+function saveDoc(d){const a=ls.get("btech_docs",[]);a.unshift(d);while(a.length>40)a.pop();if(!ls.set("btech_docs",a)){a.length=Math.min(a.length,10);ls.set("btech_docs",a)}}
+
+/* ============ Résultat et export ============ */
+function vResult(){
+  const d=curDoc;
+  app.append(el("h2",{style:"margin:6px 2px 4px"},TYPES[d.type].ic+" "+TYPES[d.type].lab),el("p",{style:"margin:0 2px 10px;color:var(--mu);font-size:14px"},d.cls+" · "+d.disc+" · enregistré dans Mes documents"));
+  const pv=el("div",{class:"pv"}),paper=renderDoc(d),sizer=el("div",{style:"position:relative"});paper.style.position="absolute";paper.style.left="0";paper.style.top="0";sizer.append(paper);pv.append(sizer);
+  const zb=el("button",{class:"btn o w",style:"margin-bottom:10px",onclick:()=>{zoomed=!zoomed;zb.textContent=zoomed?"🔍 Vue d'ensemble":"🔍 Agrandir pour lire";fit(pv,paper)}},zoomed?"🔍 Vue d'ensemble":"🔍 Agrandir pour lire");
+  app.append(zb,pv);
+  requestAnimationFrame(()=>fit(pv,paper));
+  if(window.ResizeObserver)new ResizeObserver(()=>fit(pv,paper)).observe(paper);
+  addEventListener("resize",()=>{if(view==="result")fit(pv,paper)},{once:true});
+  app.append(el("div",{class:"err",style:"background:#fcd11633;color:var(--tx)"},"Relis et adapte toujours le document à ta classe avant de l'utiliser."));
+  app.append(el("div",{class:"bar"},el("button",{class:"btn",onclick:e=>doExport("pdf",e.currentTarget)},"⬇ PDF"),el("button",{class:"btn y",onclick:e=>doExport("docx",e.currentTarget)},"⬇ Word")));
+  app.append(el("button",{class:"btn o w",style:"margin-top:4px",onclick:()=>go("form")},"↻ Modifier et régénérer"));
+}
+/* ============ Couche IA (Worker Cloudflare : /api/generate) ============ */
+async function aiGenerate(prompt,{signal,onText}={}){
+  if(!navigator.onLine){const e=new Error("Pas de connexion Internet. La génération a besoin du réseau.");e.code="offline";throw e}
+  let res;
+  try{res=await fetch("/api/generate",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({prompt}),signal})}
+  catch(e){if(e&&e.name==="AbortError")throw e;const x=new Error("Connexion impossible. Vérifie ton réseau et réessaie.");x.code="network";throw x}
+  if(!res.ok){let m="";try{m=(await res.json()).error||""}catch(e){}
+    const x=new Error(res.status===429?"Trop de demandes. Attends une minute puis réessaie.":res.status===503?"Le service de génération n'est pas encore configuré.":(m||"Erreur du service ("+res.status+")."));x.code=res.status===429?"rate_limited":"http";throw x}
+  const rd=res.body.getReader(),dec=new TextDecoder();let text="";
+  for(;;){const {done,value}=await rd.read();if(done)break;text+=dec.decode(value,{stream:true});if(onText)onText({text})}
+  text+=dec.decode();
+  const truncated=text.includes("\u0000TRUNC");text=text.replace(/\u0000TRUNC/g,"");
+  const em=text.match(/\u0000ERR:(.*)$/s);if(em){const x=new Error(em[1].trim()||"Erreur du service de génération.");x.code="upstream";throw x}
+  return{text,truncated};
+}
+function saveFile(name,blob){
+  const u=URL.createObjectURL(blob),a=el("a",{href:u,download:name,style:"display:none"});
+  document.body.append(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},4000);
+}
+const loaded={};
+function loadScript(u){return loaded[u]||(loaded[u]=new Promise((ok,ko)=>{const s=el("script",{src:u});s.onload=ok;s.onerror=()=>{delete loaded[u];ko(new Error("Chargement impossible (connexion ?)"))};document.head.append(s)}))}
+async function doExport(kind,btn){
+  const old=btn.textContent;btn.disabled=true;btn.textContent="Préparation…";
+  try{
+    const name=(clean(curDoc.title).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ /g,"_"))||"Document";
+    if(kind==="pdf"){
+      let blob=null;
+      try{blob=await makePdf(curDoc)}catch(e){blob=null}
+      if(blob){saveFile(name+".pdf",blob);toast("Fichier prêt : "+name+".pdf",true)}
+      else{printDoc(curDoc);toast("Choisis « Enregistrer au format PDF » dans la fenêtre d'impression.",true)}
+    }else{
+      const blob=await makeDocx(curDoc);saveFile(name+".docx",blob);toast("Fichier prêt : "+name+".docx",true);
+    }
+  }catch(e){toast(e.message||"Échec de l'export.")}
+  finally{btn.disabled=false;btn.textContent=old}
+}
+function printDoc(doc){
+  const paper=renderDoc(doc);
+  const host=el("div",{id:"printhost"});host.append(paper);document.body.append(host);document.body.classList.add("printing");
+  const st=el("style",{id:"printstyle"},`@page{size:A4 ${doc.orient==="land"?"landscape":"portrait"};margin:8mm}@media print{body.printing>*:not(#printhost){display:none!important}#printhost{position:static!important;left:0!important}}@media screen{#printhost{position:fixed;left:-99999px;top:0}}`);document.head.append(st);
+  const done=()=>{host.remove();st.remove();document.body.classList.remove("printing");removeEventListener("afterprint",done)};
+  addEventListener("afterprint",done);setTimeout(()=>print(),150);
+}
+async function makePdf(doc){
+  try{await loadScript("/vendor/html2pdf.bundle.min.js")}catch(e){await loadScript("https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js")}
+  if(typeof window.html2pdf!=="function")throw new Error("Module PDF indisponible");
+  const host=el("div",{style:"position:fixed;left:-99999px;top:0;background:#fff"}),paper=renderDoc(doc);host.append(paper);document.body.append(host);
+  try{
+    return await html2pdf().from(paper).set({margin:[8,8,8,8],image:{type:"jpeg",quality:.96},html2canvas:{scale:2,backgroundColor:"#fff",useCORS:true},jsPDF:{unit:"mm",format:"a4",orientation:doc.orient==="land"?"landscape":"portrait"},pagebreak:{mode:["css","legacy"],avoid:["tr"]}}).outputPdf("blob");
+  }finally{host.remove()}
+}
+async function makeDocx(doc){
+  await loadScript("/vendor/docx.iife.js");
+  const D=window.docx,{Document,Packer,Paragraph,TextRun,Table,TableRow,TableCell,WidthType,AlignmentType,TextDirection,PageOrientation,VerticalAlign,ShadingType,PageBreak}=D;
+  const FONT="Times New Roman",land=doc.orient==="land",SZ=land?20:23,TOT=land?15000:9900;
+  const runs=(t,o={})=>String(t??"").split("\n").map((l,i)=>new TextRun({text:l,break:i?1:0,font:FONT,size:o.size||SZ,bold:o.bold,italics:o.it}));
+  const para=(t,o={})=>new Paragraph({children:o.pre?[new TextRun({text:o.pre,bold:true,font:FONT,size:o.size||SZ}),...runs(t,o)]:runs(t,o),alignment:o.al,spacing:{after:o.after??60,before:o.before??0},pageBreakBefore:o.pb});
+  const cell=(kids,w,o={})=>new TableCell({children:kids.length?kids:[para("")],width:{size:w,type:WidthType.DXA},columnSpan:o.span,verticalAlign:o.mid?VerticalAlign.CENTER:VerticalAlign.TOP,textDirection:o.vert?TextDirection.BOTTOM_TO_TOP_LEFT_TO_RIGHT:undefined,shading:o.fill?{type:ShadingType.CLEAR,fill:o.fill,color:"auto"}:undefined,margins:{top:50,bottom:50,left:80,right:80}});
+  const table=(cols,rows)=>new Table({width:{size:cols.reduce((a,b)=>a+b,0),type:WidthType.DXA},columnWidths:cols,rows});
+  const hrow=(heads,cols)=>new TableRow({tableHeader:true,children:heads.map((h,i)=>cell([para(h,{bold:true,al:AlignmentType.CENTER})],cols[i],{fill:"E9E9E9"}))});
+  const kids=[];
+  for(const b of doc.blocks){
+    if(b.k==="title"){kids.push(para(b.t.toUpperCase(),{bold:true,size:SZ+8,al:AlignmentType.CENTER,after:40}));if(b.s)kids.push(para(b.s,{it:true,al:AlignmentType.CENTER,after:120}))}
+    else if(b.k==="kv")b.rows.forEach(r=>kids.push(para(r[1],{pre:r[0]+" : "})));
+    else if(b.k==="h")kids.push(para(b.t,{bold:true,size:SZ+2,before:160}));
+    else if(b.k==="p")kids.push(para(b.t));
+    else if(b.k==="box")kids.push(para(b.t,{it:true,before:40}));
+    else if(b.k==="ul")b.items.forEach(x=>kids.push(para("• "+x)));
+    else if(b.k==="pb")kids.push(new Paragraph({children:[new PageBreak()]}));
+    else if(b.k==="table"){const cols=b.w.map(w=>Math.round(TOT*w/100));kids.push(table(cols,[hrow(b.head,cols),...b.rows.map(r=>new TableRow({cantSplit:true,children:r.map((c,i)=>cell([para(c)],cols[i]))}))]),para("",{after:40}))}
+    else if(b.k==="fiche"){
+      const h=b.head,{BorderStyle,TabStopType}=D;
+      const NONE={style:BorderStyle.NONE,size:0,color:"FFFFFF"},ONE={style:BorderStyle.SINGLE,size:4,color:"000000"};
+      const rp=(parts,o={})=>new Paragraph({children:parts.flatMap(p=>String(p.t??"").split("\n").map((l,i)=>new TextRun({text:l,break:i?1:0,font:FONT,size:o.size||SZ,bold:p.b,italics:p.i,underline:p.u?{}:undefined,color:p.c}))),alignment:o.al,spacing:{after:o.after??40},tabStops:o.tabs});
+      const bcell=(kids,w,bd)=>new TableCell({children:kids.length?kids:[para("")],width:{size:w,type:WidthType.DXA},borders:bd,margins:{top:30,bottom:30,left:80,right:80}});
+      kids.push(rp([{t:"Fiche de préparation N°"+h.no,b:true,u:true}],{size:SZ+6,al:AlignmentType.CENTER,after:140}));
+      const hl=(l,v,al)=>rp([{t:l,b:true,u:true},{t:" : "+v}],{al});
+      const HB={top:NONE,bottom:NONE,left:NONE,right:NONE};
+      kids.push(new Table({width:{size:14000,type:WidthType.DXA},columnWidths:[7000,7000],borders:{...HB,insideHorizontal:NONE,insideVertical:NONE},rows:[new TableRow({children:[
+        bcell([hl("Discipline",h.disc),hl("Durée",h.duree),hl("R.L.P",h.rlp)],7000,HB),bcell([hl("Cours",h.cours,AlignmentType.RIGHT),hl("Effectif",h.effectif,AlignmentType.RIGHT),hl("Date",h.date,AlignmentType.RIGHT)],7000,HB)]})]}),para("",{after:40}));
+      const W=[560,840,1800,1900,1100,7260,1500];
+      const sc=[6200,1000];
+      const n=b.rows.length;
+      const sub=new Table({width:{size:7200,type:WidthType.DXA},columnWidths:sc,rows:[
+        new TableRow({children:[bcell([rp([{t:"Maître"},{t:"\tActivités"}],{tabs:[{type:TabStopType.CENTER,position:3000}]})],sc[0],{top:ONE,bottom:ONE,left:ONE,right:ONE}),bcell([para("Élève",{al:AlignmentType.CENTER})],sc[1],{top:ONE,bottom:ONE,left:ONE,right:ONE})]}),
+        ...b.rows.map((r,i)=>{const bd={top:NONE,bottom:i===n-1?ONE:NONE,left:ONE,right:ONE};return new TableRow({cantSplit:true,children:[bcell([para(r.m)],sc[0],bd),bcell([para(r.e)],sc[1],bd)]})})]});
+      const st=[];
+      if(b.document)st.push(rp([{t:"Document",b:true,i:true,u:true},{t:" : "+b.document,i:true}]));
+      if(b.materiel)st.push(rp([{t:"Matériel",b:true,i:true,u:true},{t:" : "+b.materiel,i:true}]));
+      if(b.texte)st.push(rp([{t:b.texteLabel||"Texte",b:true,u:true,c:"1AA7C9"},{t:" : "+b.texte}]));
+      st.push(sub,para("",{after:20}));
+      if(b.expl.length)st.push(rp([{t:"Retiens",b:true,i:true,u:true,c:"D00000"},{t:" : "+b.expl.join("\n"),b:true,i:true}]));
+      const m=b.mots;
+      if(m.nom.length||m.verbe.length||m.adjectif.length||m.autre.length){const mc=[1700,1700,1700,1700];st.push(para("",{after:40}),table(mc,[hrow(["Noms","Verbes","Adjectifs","Autres mots"],mc),new TableRow({children:["nom","verbe","adjectif","autre"].map((k,i)=>cell([para(m[k].join("\n"))],mc[i]))})]),para("",{after:20}))}
+      const hc=t=>cell([para(t,{al:AlignmentType.CENTER})],0);
+      const hh=(t,w)=>cell([para(t,{al:AlignmentType.CENTER})],w);
+      kids.push(table(W,[new TableRow({tableHeader:true,children:["C.I","Thème","Contenu","O.P.O","Pré-évaluation","Stratégies","Evaluation"].map((t,i)=>hh(t,W[i]))}),new TableRow({children:[
+        cell([rp([{t:b.ci,b:true,i:true}],{al:AlignmentType.CENTER})],W[0],{vert:true,mid:true}),cell([rp([{t:b.theme,b:true,i:true}],{al:AlignmentType.CENTER})],W[1],{vert:true,mid:true}),
+        cell(b.contenu.map(x=>para("-"+x)),W[2]),cell([para("A la fin de la leçon, l'élève doit être capable de :"),...b.opo.map(x=>para("-"+x))],W[3]),cell([para(b.pre)],W[4]),cell(st,W[5]),cell(b.eval.map(x=>para(x)),W[6])]})]));
+    }
+  }
+  if(doc.foot)kids.push(para(doc.foot,{it:true,al:AlignmentType.RIGHT,before:160,size:SZ-3}));
+  const d=new Document({creator:"B-TECH IA",title:doc.title,sections:[{properties:{page:{size:{orientation:land?PageOrientation.LANDSCAPE:PageOrientation.PORTRAIT},margin:{top:land?700:1000,bottom:land?700:1000,left:land?700:1000,right:land?700:1000}}},children:kids}]});
+  return await Packer.toBlob(d);
+}
+
+/* ============ Mes documents ============ */
+function vDocs(){
+  app.append(el("h2",{style:"margin:6px 2px 12px"},"📁 Mes documents"));
+  const a=ls.get("btech_docs",[]);
+  if(!a.length)app.append(el("div",{class:"note"},"Aucun document pour l'instant. Les documents que tu génères sont enregistrés ici, sur cet appareil."));
+  a.forEach(d=>app.append(el("div",{class:"li"},el("span",{style:"font-size:24px"},TYPES[d.type]?.ic||"📄"),el("div",null,el("b",null,d.label||d.title),el("small",null,`${d.cls} · ${d.disc} · ${d.date}`)),
+    el("button",{class:"btn",style:"min-height:40px;padding:8px 12px",onclick:()=>{curDoc=d;curType=d.type;go("result")}},"Ouvrir"),
+    el("button",{class:"btn o",style:"min-height:40px;padding:8px 12px","aria-label":"Supprimer",onclick:()=>{ls.set("btech_docs",ls.get("btech_docs",[]).filter(x=>x.id!==d.id));render()}},"🗑"))));
+}
+function vSet(){
+  app.append(el("h2",{style:"margin:6px 2px 12px"},"⚙️ Réglages"));
+  const f=el("div",{class:"form"});
+  const m=el("input");m.value=SET.maitre;m.oninput=()=>{SET.maitre=m.value;ls.set("btech_set",SET)};
+  const e=el("input");e.value=SET.ecole;e.oninput=()=>{SET.ecole=e.value;ls.set("btech_set",SET)};
+  f.append(fld("Ton nom (ajouté en bas des documents : « Conçu par … »)",m),fld("Ton école (facultatif)",e));
+  const bk=el("div",{class:"form",style:"margin-top:12px"});
+  bk.append(el("b",null,"Sauvegarde de mes documents"),el("small",{style:"color:var(--mu)"},"Les documents sont gardés dans ce navigateur. Si tu changes de téléphone ou effaces les données, ils disparaissent : fais une sauvegarde."));
+  bk.append(el("button",{class:"btn w",onclick:()=>{const a=ls.get("btech_docs",[]);if(!a.length)return toast("Aucun document à sauvegarder.");saveFile("btech-sauvegarde-"+today().replace(/\//g,"-")+".json",new Blob([JSON.stringify({v:1,docs:a})],{type:"application/json"}));toast("Sauvegarde téléchargée.",true)}},"⬇ Sauvegarder mes documents"));
+  const fi=el("input",{type:"file",accept:".json,application/json",hidden:true,onchange:async()=>{try{const j=JSON.parse(await fi.files[0].text());if(!j||!Array.isArray(j.docs))throw 0;const cur=ls.get("btech_docs",[]),ids=new Set(cur.map(x=>x.id));const add=j.docs.filter(d=>d&&d.id&&d.type&&TYPES[d.type]&&!ids.has(d.id));const all=[...cur,...add].sort((a,b)=>b.id-a.id).slice(0,40);if(!ls.set("btech_docs",all))throw new Error("Espace plein");toast(add.length+" document(s) restauré(s).",true)}catch(e){toast("Fichier de sauvegarde invalide.")}fi.value=""}});
+  bk.append(fi,el("button",{class:"btn o w",onclick:()=>fi.click()},"⬆ Restaurer une sauvegarde"));
+  app.append(f,bk);
+  if(window.__installEv||!matchMedia("(display-mode: standalone)").matches)app.append(el("button",{class:"btn y w",style:"margin-top:12px",onclick:async()=>{if(window.__installEv){window.__installEv.prompt();window.__installEv=null}else toast("Dans Chrome : menu ⋮ puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».",true)}},"📲 Installer sur l'écran d'accueil"));
+  app.append(el("div",{class:"note"},"Les documents et réglages sont gardés sur cet appareil, dans ce navigateur. Pense à télécharger les fichiers importants."));
+}
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.__installEv=e});
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
+render();
+</script>
+</body>
+</html>
